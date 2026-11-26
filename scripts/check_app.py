@@ -176,6 +176,10 @@ say()
 # =========================================================================== 2. the questions, answered in a fixed way
 say("## 2. The questions, answered in a fixed way")
 at = new_app(seed=20261124)
+check("the mute button is drawn in the app's own page, never through window.parent (on Streamlit Cloud the app runs inside an iframe and the outer page has no styles or audio), and is fixed in the top right corner",
+      "window.parent" not in theme.MUSIC_JS and "doc = document;" in theme.MUSIC_JS and re.search(r"#gor-mute \{ position: fixed; top: 10px; right: 14px; z-index: 1000000", theme.css().replace("{{", "{")) is not None)
+
+
 def _stale_click_script(root):
     import sys
     sys.path.insert(0, root)
@@ -743,10 +747,20 @@ fx = charts.chart_pay_rent(counties, exp_top, exp_top.head(10), BENTON)[2]
 key_html = [m.value for m in at.markdown if 'class="gor-key"' in m.value]
 key_items = re.findall(r'<span class="num">(\d+)</span>([^<]+)</span>', key_html[0]) if key_html else []
 check("'Pay against rent': the rank number sits on each top-county marker (instead of the name), the full name is on hover, and a key under the chart lists 'rank, county' in rank order",
-      all(t.isdigit() for t in tops_["text"]) and tops_["textposition"] == "middle center" and tops_["marker"]["size"] >= 22 and
+      all(t.isdigit() for t in tops_["text"]) and (lambda tp: all(x in ("middle center", "top center", "bottom center", "middle right", "middle left") for x in (tp if isinstance(tp, (list, tuple)) else [tp])) and (tp if isinstance(tp, (list, tuple)) else [tp]).count("middle center") >= 1)(tops_["textposition"]) and tops_["marker"]["size"] >= 22 and
       all(n in h_ for n, h_ in zip(tops_["text"], tops_["hovertext"])) and all(", " in re.sub(r"<[^>]+>", "", h_).split("Rank")[0] for h_ in tops_["hovertext"]) and
       [int(n) for n, _ in key_items] == sorted(int(n) for n, _ in key_items) and [(int(n), nm) for n, nm in key_items] == fx["top_key"] and len(key_items) == fx["top_drawn"],
       f"{len(key_items)} entries; first '{key_items[0][0]} {key_items[0][1]}'" if key_items else "no key")
+_pts = [(100, 100, "1", 12), (105, 102, "10", 12), (108, 99, "5", 12), (300, 50, "4", 12)]
+_pos = charts._dodge_labels(_pts)
+_boxes = []
+for (px_, py_, t_, r_), pos_ in zip(_pts, _pos):
+    w_, h_ = 7 * len(t_) + 4, 15
+    dx_, dy_ = {"middle center": (0, 0), "top center": (0, -(r_ + h_ / 2)), "bottom center": (0, r_ + h_ / 2), "middle right": (r_ + w_ / 2 + 1, 0), "middle left": (-(r_ + w_ / 2 + 1), 0)}[pos_]
+    _boxes.append((px_ + dx_ - w_ / 2, py_ + dy_ - h_ / 2, px_ + dx_ + w_ / 2, py_ + dy_ + h_ / 2))
+check("'Pay against rent': two top-county markers that sit almost on top of each other get their rank numbers moved above, below or beside the marker, so no two numbers touch (tested with three markers within 8 pixels)",
+      _pos[0] == "middle center" and _pos[3] == "middle center" and len(set(_pos[:3])) == 3 and
+      all(a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1] for i_, a in enumerate(_boxes) for b in _boxes[i_ + 1:]))
 check("'Pay against rent': a bigger legend (17 px, constant marker size) and darker, heavier axis titles and tick labels (ink color, weight 700 titles at 16 px, 600 ticks at 14 px)",
       pr_s["layout"]["legend"]["font"]["size"] >= 17 and pr_s["layout"]["legend"]["itemsizing"] == "constant" and
       pr_s["layout"]["xaxis"]["title"]["font"] == {"size": 16, "color": charts.INK, "weight": 700} and pr_s["layout"]["yaxis"]["tickfont"]["weight"] >= 600 and pr_s["layout"]["xaxis"]["tickfont"]["color"] == charts.INK)

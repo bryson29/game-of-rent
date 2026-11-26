@@ -166,6 +166,7 @@ async def run_width(browser, width, bad):
     await page.js("__wait(()=>__btn(t=>t==='Begin'))")
     res["audio_before_begin"] = await page.js("!!document.querySelector('.st-key-music audio')")
     res["mute_label_before"] = await page.js("document.getElementById('gor-mute')?.innerText")
+    res["mute_box_welcome"] = await page.js("(()=>{const b=document.getElementById('gor-mute'); if(!b) return {ok:false, why:'no button'}; const r=b.getBoundingClientRect(), cs=getComputedStyle(b);   const top=document.elementFromPoint(r.x+r.width/2, r.y+r.height/2);   return {ok: cs.position==='fixed' && cs.visibility==='visible' && r.width>40 && r.height>16 && r.x>=0 && r.y>=0 && r.right<=innerWidth && r.bottom<=innerHeight && (top===b), box:[Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height)], position:cs.position, on_top:top===b, label:b.innerText};})()")
     res["fonts"] = await page.js("(async()=>{await document.fonts.ready; return {cinzel: document.fonts.check('bold 16px Cinzel'), decorative: document.fonts.check('16px \"Cinzel Decorative\"'), garamond: document.fonts.check('16px \"EB Garamond\"')};})()")
     res["welcome_overflow"] = await page.js("__pageOverflow()")
     await page.shot("01_welcome", width)
@@ -223,6 +224,10 @@ async def run_width(browser, width, bad):
     res["map_frame"] = await page.js("__mapFrame()")
     res["scatter_labels"] = await page.js("(async()=>{document.querySelector('.st-key-chart_pay_rent').scrollIntoView(); await __sleep(600); return __overlaps('.st-key-chart_pay_rent text, .st-key-chart_pay_rent .gor-key *');})()")
     res["map_texts"] = await page.js("__overlaps('.st-key-chart_map text')")
+    res["mute_box_results"] = await page.js("(()=>{const b=document.getElementById('gor-mute'); if(!b) return {ok:false, why:'no button'}; const r=b.getBoundingClientRect(), cs=getComputedStyle(b);   const top=document.elementFromPoint(r.x+r.width/2, r.y+r.height/2);   return {ok: cs.position==='fixed' && cs.visibility==='visible' && r.width>40 && r.height>16 && r.x>=0 && r.y>=0 && r.right<=innerWidth && r.bottom<=innerHeight && (top===b), box:[Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height)], position:cs.position, on_top:top===b, label:b.innerText};})()")
+    for k_ in ("mute_box_welcome", "mute_box_results"):
+        if not res[k_]["ok"]:
+            bad.append(f"{width}px the mute button is not fixed, fully on screen and on top ({k_}): {res[k_]}")
     for k_, label_ in (("overlap_page", "text overlaps another element on the results screen"), ("scatter_labels", "pay-against-rent labels overlap"), ("map_texts", "map text overlaps")):
         if res[k_]["n"]:
             bad.append(f"{width}px {label_}: {res[k_]['overlaps'][:4]}")
@@ -326,6 +331,12 @@ async def main():
     ms = [m for m in r["map_ms"] if m]
     say(f"Time from clicking the last answer to the county shapes drawn on the map, five runs in a row: {r['map_ms']} ms; median {statistics.median(ms)} ms (the first run is cold).\n")
     J["map_median_warm_ms"] = statistics.median(ms[1:]) if len(ms) > 1 else None
+    say("## The mute button is on screen the whole time (every width)\n")
+    say("| Width (px) | Welcome screen | Results screen (scrolled down to the map) |")
+    say("|---|---|---|")
+    for w_, rr in J["widths"].items():
+        say(f"| {w_} | {rr['mute_box_welcome']['box']}, {rr['mute_box_welcome']['position']}, on top: {rr['mute_box_welcome']['on_top']} | {rr['mute_box_results']['box']}, {rr['mute_box_results']['position']}, on top: {rr['mute_box_results']['on_top']} |")
+    say("\nThe box is [x, y, width, height] in pixels. The button is `position: fixed` in the app's own page, so it stays in the top right corner while the page scrolls.\n")
     say("## Music (1,440 px wide)\n")
     say(f"- Before Begin: audio element present = {r['audio_before_begin']}; button reads '{r['mute_label_before']}'.")
     say(f"- After a real click on Begin: {r['audio_after_begin']}.")

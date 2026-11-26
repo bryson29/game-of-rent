@@ -264,8 +264,8 @@ table.gor-table tr:nth-child(even) td {{ background: rgba(203,211,223,.45); }}
 # ------------------------------------------------------------------ music (browser side)
 MUSIC_JS = """
 (function () {
-  var doc = window.parent && window.parent.document ? window.parent.document : document;
-  var win = doc.defaultView || window;
+  var doc = document;      // the app's own page: on Streamlit Cloud the app runs inside an iframe, and its CSS and its audio element are in that page, not in the outer one
+  var win = window;
   var KEY = 'gor_muted';
   var btn = doc.getElementById('gor-mute');
   if (!btn) {

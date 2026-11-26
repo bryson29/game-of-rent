@@ -101,6 +101,27 @@ SCATTER_HEIGHT = 820
 QUADRANT_TEXT = ["#1B4D22", "#6B4A00", "#163A78", "#7A1818"]
 
 
+def _dodge_labels(points: list) -> list:
+    """Where to put each rank number so that no two numbers touch. points: (x pixels, y pixels, text, marker radius) in drawing order.
+    A number goes on its marker; if that would touch a number already placed, it goes above, below, right or left of its marker instead."""
+    placed, out = [], []
+    for px, py, text, r in points:
+        w, h = 7 * len(text) + 4, 15
+        choices = [("middle center", 0, 0), ("top center", 0, -(r + h / 2)), ("bottom center", 0, r + h / 2), ("middle right", r + w / 2 + 1, 0), ("middle left", -(r + w / 2 + 1), 0)]
+        pick = None
+        for pos, dx, dy in choices:
+            box = (px + dx - w / 2, py + dy - h / 2, px + dx + w / 2, py + dy + h / 2)
+            if all(box[2] <= b[0] or b[2] <= box[0] or box[3] <= b[1] or b[3] <= box[1] for b in placed):
+                pick = (pos, box)
+                break
+        if pick is None:
+            pos, dx, dy = choices[0]
+            pick = (pos, (px - w / 2, py - h / 2, px + w / 2, py + h / 2))
+        placed.append(pick[1])
+        out.append(pick[0])
+    return out
+
+
 def chart_pay_rent(counties: pd.DataFrame, table: pd.DataFrame, top_rows: pd.DataFrame, home_geoid: str | None = None):
     """Every ranked county as a dot: rent burden (% of income) across, finance salary ($) up. The shown top counties are crimson with their
     names, the home county has its own color, all others are small and gray. Dashed lines at the median rent burden and the median finance
@@ -181,6 +202,16 @@ def chart_pay_rent(counties: pd.DataFrame, table: pd.DataFrame, top_rows: pd.Dat
                                                           QUADRANT_LABELS, QUADRANT_TEXT):
             fig.add_annotation(x=ax, y=ay, xref="x", yref="y", text="<b>" + label.replace(", ", ",<br>") + "</b>", showarrow=False, xanchor=xa, yanchor=ya, xshift=xs, yshift=ys, font=dict(size=15, color=color))
         fig.update_layout(xaxis=dict(range=list(x_axis)), yaxis=dict(range=list(y_axis)))
+        # rank numbers: measured as on a phone (the narrowest page, about 300 x 620 pixels of plot), so they never touch at any width
+        labelled = [(g, str(int(ranks[g])), 12) for g in top_ids] + [(g, str(int(ranks[g])), 11) for g in drawn_home if g in set(top_all)]
+        pos = _dodge_labels([((float(cidx.loc[g, rent_col]) - x_axis[0]) / (x_axis[1] - x_axis[0]) * 300, (y_axis[1] - float(cidx.loc[g, pay_col])) / (y_axis[1] - y_axis[0]) * 620, t, r)
+                             for g, t, r in labelled])
+        where = {g: p_ for (g, _, _), p_ in zip(labelled, pos)}
+        for tr in fig.data:
+            if tr.mode == "markers+text":
+                ids_ = top_ids if tr.name.startswith("Your top") else drawn_home
+                tr.textposition = [where.get(g, "middle center") for g in ids_]
+                tr.textfont = dict(size=11, weight=700, color=[("#FFFFFF" if where.get(g, "middle center") == "middle center" else INK) for g in ids_])
     else:
         x_axis = y_axis = (None, None)
     fig.update_layout(title="Pay against rent", xaxis_title="Rent burden (% of median household income; lower is better)",

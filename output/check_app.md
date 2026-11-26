@@ -9,6 +9,7 @@
 - **PASS** the mute button is always on screen: its script runs on every screen and remembers the choice for the session (sessionStorage)
 
 ## 2. The questions, answered in a fixed way
+- **PASS** the mute button is drawn in the app's own page, never through window.parent (on Streamlit Cloud the app runs inside an iframe and the outer page has no styles or audio), and is fixed in the top right corner
 - **PASS** a click that arrives after its question was answered (a double click on a slow connection) is ignored: no exception, no change of stage, and one answer is recorded once (handoff 09, from the cloud log)
 - **PASS** Begin opens question 1 (home) with a progress line 'Question 1 of at most 14', a Back button and answer cards
 - **PASS** clicking Begin turns the music on (an audio element that loops and autoplays appears)
@@ -145,6 +146,7 @@
 - **PASS** the 'why' chart and 'Pay against rent' have a transparent background (paper and plot area), so no white box or border; gridlines are dark enough to read
 - **PASS** the 'why' chart has no large gap between its legend and the bars: the figure's top margin is 6 px (the legend is the HTML row just above it)
 - **PASS** 'Pay against rent': the rank number sits on each top-county marker (instead of the name), the full name is on hover, and a key under the chart lists 'rank, county' in rank order: 10 entries; first '1 Lincoln County, SD'
+- **PASS** 'Pay against rent': two top-county markers that sit almost on top of each other get their rank numbers moved above, below or beside the marker, so no two numbers touch (tested with three markers within 8 pixels)
 - **PASS** 'Pay against rent': a bigger legend (17 px, constant marker size) and darker, heavier axis titles and tick labels (ink color, weight 700 titles at 16 px, 600 ticks at 14 px)
 - **PASS** the top-county color is the same crimson on the map and in 'Pay against rent', and the home county is the same green on both
 
@@ -212,4 +214,4 @@
 - **PASS** 'County, ST' labels are unique (3,222)
 
 ## Summary
-177 of 177 checks passed.
+179 of 179 checks passed.

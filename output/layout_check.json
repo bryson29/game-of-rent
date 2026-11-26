@@ -41,13 +41,13 @@
     {
      "label": "trade-off 3",
      "cards": 2,
-     "tallest": 90,
+     "tallest": 117,
      "ok": true
     },
     {
      "label": "trade-off 4",
      "cards": 2,
-     "tallest": 117,
+     "tallest": 90,
      "ok": true
     },
     {
@@ -79,16 +79,22 @@
      "cards": 2,
      "tallest": 90,
      "ok": true
-    },
-    {
-     "label": "trade-off 10",
-     "cards": 2,
-     "tallest": 90,
-     "ok": true
     }
    ],
    "audio_before_begin": false,
    "mute_label_before": "Music: after Begin",
+   "mute_box_welcome": {
+    "ok": true,
+    "box": [
+     1257,
+     10,
+     169,
+     37
+    ],
+    "position": "fixed",
+    "on_top": true,
+    "label": "Music: after Begin"
+   },
    "fonts": {
     "cinzel": true,
     "decorative": true,
@@ -116,7 +122,7 @@
     "stored": "0",
     "label": "Music: on"
    },
-   "trade_off_questions": 10,
+   "trade_off_questions": 9,
    "results_overflow": false,
    "overlap_page": {
     "texts": 319,
@@ -149,6 +155,18 @@
     "overlaps": [],
     "n": 0
    },
+   "mute_box_results": {
+    "ok": true,
+    "box": [
+     1322,
+     10,
+     104,
+     37
+    ],
+    "position": "fixed",
+    "on_top": true,
+    "label": "Music: on"
+   },
    "map_controls": {
     "s0": 1246.1538461538462,
     "afterWheel": 1246.1538461538462,
@@ -170,11 +188,11 @@
    "compare_overflow": false,
    "how_overflow": false,
    "map_ms": [
-    564,
-    580,
-    589,
-    536,
-    586
+    792,
+    820,
+    841,
+    618,
+    613
    ]
   },
   "1280": {
@@ -218,7 +236,7 @@
     {
      "label": "trade-off 3",
      "cards": 2,
-     "tallest": 90,
+     "tallest": 117,
      "ok": true
     },
     {
@@ -242,7 +260,7 @@
     {
      "label": "trade-off 7",
      "cards": 2,
-     "tallest": 117,
+     "tallest": 90,
      "ok": true
     },
     {
@@ -266,6 +284,18 @@
    ],
    "audio_before_begin": false,
    "mute_label_before": "Music: after Begin",
+   "mute_box_welcome": {
+    "ok": true,
+    "box": [
+     1097,
+     10,
+     169,
+     37
+    ],
+    "position": "fixed",
+    "on_top": true,
+    "label": "Music: after Begin"
+   },
    "fonts": {
     "cinzel": true,
     "decorative": true,
@@ -325,6 +355,18 @@
     "texts": 7,
     "overlaps": [],
     "n": 0
+   },
+   "mute_box_results": {
+    "ok": true,
+    "box": [
+     1162,
+     10,
+     104,
+     37
+    ],
+    "position": "fixed",
+    "on_top": true,
+    "label": "Music: on"
    },
    "map_controls": {
     "s0": 1246.1538461538462,
@@ -412,13 +454,13 @@
     {
      "label": "trade-off 7",
      "cards": 2,
-     "tallest": 90,
+     "tallest": 117,
      "ok": true
     },
     {
      "label": "trade-off 8",
      "cards": 2,
-     "tallest": 117,
+     "tallest": 90,
      "ok": true
     },
     {
@@ -430,6 +472,18 @@
    ],
    "audio_before_begin": false,
    "mute_label_before": "Music: after Begin",
+   "mute_box_welcome": {
+    "ok": true,
+    "box": [
+     841,
+     10,
+     169,
+     37
+    ],
+    "position": "fixed",
+    "on_top": true,
+    "label": "Music: after Begin"
+   },
    "fonts": {
     "cinzel": true,
     "decorative": true,
@@ -490,6 +544,18 @@
     "overlaps": [],
     "n": 0
    },
+   "mute_box_results": {
+    "ok": true,
+    "box": [
+     906,
+     10,
+     104,
+     37
+    ],
+    "position": "fixed",
+    "on_top": true,
+    "label": "Music: on"
+   },
    "map_controls": {
     "s0": 1008.7912087912088,
     "afterWheel": 1008.7912087912088,
@@ -540,7 +606,7 @@
     {
      "label": "trade-off 1",
      "cards": 2,
-     "tallest": 144,
+     "tallest": 171,
      "ok": true
     },
     {
@@ -570,13 +636,13 @@
     {
      "label": "trade-off 6",
      "cards": 2,
-     "tallest": 171,
+     "tallest": 144,
      "ok": true
     },
     {
      "label": "trade-off 7",
      "cards": 2,
-     "tallest": 144,
+     "tallest": 171,
      "ok": true
     },
     {
@@ -590,10 +656,28 @@
      "cards": 2,
      "tallest": 144,
      "ok": true
+    },
+    {
+     "label": "trade-off 10",
+     "cards": 2,
+     "tallest": 144,
+     "ok": true
     }
    ],
    "audio_before_begin": false,
    "mute_label_before": "Music: after Begin",
+   "mute_box_welcome": {
+    "ok": true,
+    "box": [
+     585,
+     10,
+     169,
+     37
+    ],
+    "position": "fixed",
+    "on_top": true,
+    "label": "Music: after Begin"
+   },
    "fonts": {
     "cinzel": true,
     "decorative": true,
@@ -621,7 +705,7 @@
     "stored": "0",
     "label": "Music: on"
    },
-   "trade_off_questions": 9,
+   "trade_off_questions": 10,
    "results_overflow": false,
    "overlap_page": {
     "texts": 315,
@@ -653,6 +737,18 @@
     "texts": 7,
     "overlaps": [],
     "n": 0
+   },
+   "mute_box_results": {
+    "ok": true,
+    "box": [
+     650,
+     10,
+     104,
+     37
+    ],
+    "position": "fixed",
+    "on_top": true,
+    "label": "Music: on"
    },
    "map_controls": {
     "s0": 727.4725274725274,
@@ -716,7 +812,7 @@
     {
      "label": "trade-off 3",
      "cards": 2,
-     "tallest": 90,
+     "tallest": 117,
      "ok": true
     },
     {
@@ -758,6 +854,18 @@
    ],
    "audio_before_begin": false,
    "mute_label_before": "Music: after Begin",
+   "mute_box_welcome": {
+    "ok": true,
+    "box": [
+     246,
+     6,
+     138,
+     30
+    ],
+    "position": "fixed",
+    "on_top": true,
+    "label": "Music: after Begin"
+   },
    "fonts": {
     "cinzel": true,
     "decorative": true,
@@ -818,6 +926,18 @@
     "overlaps": [],
     "n": 0
    },
+   "mute_box_results": {
+    "ok": true,
+    "box": [
+     301,
+     6,
+     83,
+     30
+    ],
+    "position": "fixed",
+    "on_top": true,
+    "label": "Music: on"
+   },
    "map_controls": {
     "s0": 351.64835164835165,
     "afterWheel": 351.64835164835165,
@@ -840,6 +960,6 @@
    "how_overflow": false
   }
  },
- "map_median_warm_ms": 583.0,
+ "map_median_warm_ms": 719.0,
  "bad": []
 }

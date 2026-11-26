@@ -11,10 +11,10 @@ A card passes when none of its text is cut off (no overflow, no ellipsis, every 
 
 | Width (px) | Questions measured | Cards that failed | Tallest card (px) | Sideways scroll on welcome / results / compare / how |
 |---|---|---|---|---|
-| 1440 | 14 | 0 | 117 | False / False / False / False |
+| 1440 | 13 | 0 | 117 | False / False / False / False |
 | 1280 | 14 | 0 | 117 | False / False / False / False |
 | 1024 | 13 | 0 | 117 | False / False / False / False |
-| 768 | 13 | 0 | 171 | False / False / False / False |
+| 768 | 14 | 0 | 171 | False / False / False / False |
 | 390 | 13 | 0 | 117 | False / False / False / False |
 
 Question types measured at each width: home, distance, place size, place size matters, and every trade-off question of the run.
@@ -41,7 +41,19 @@ Cinzel True, Cinzel Decorative True, EB Garamond False.
 
 ## Map speed (1,440 px wide)
 
-Time from clicking the last answer to the county shapes drawn on the map, five runs in a row: [564, 580, 589, 536, 586] ms; median 580 ms (the first run is cold).
+Time from clicking the last answer to the county shapes drawn on the map, five runs in a row: [792, 820, 841, 618, 613] ms; median 792 ms (the first run is cold).
+
+## The mute button is on screen the whole time (every width)
+
+| Width (px) | Welcome screen | Results screen (scrolled down to the map) |
+|---|---|---|
+| 1440 | [1257, 10, 169, 37], fixed, on top: True | [1322, 10, 104, 37], fixed, on top: True |
+| 1280 | [1097, 10, 169, 37], fixed, on top: True | [1162, 10, 104, 37], fixed, on top: True |
+| 1024 | [841, 10, 169, 37], fixed, on top: True | [906, 10, 104, 37], fixed, on top: True |
+| 768 | [585, 10, 169, 37], fixed, on top: True | [650, 10, 104, 37], fixed, on top: True |
+| 390 | [246, 6, 138, 30], fixed, on top: True | [301, 6, 83, 30], fixed, on top: True |
+
+The box is [x, y, width, height] in pixels. The button is `position: fixed` in the app's own page, so it stays in the top right corner while the page scrolls.
 
 ## Music (1,440 px wide)
 
