@@ -1,0 +1,11 @@
+data_raw/
+data_lab/
+docs/
+handoff/
+notes/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.streamlit/secrets.toml
+output/screenshots/

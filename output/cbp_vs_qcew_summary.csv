@@ -1,0 +1,16 @@
+measure,value
+counties in both files,3021.0
+counties with both values (n),3021.0
+left out (blank in either),0.0
+pearson correlation (counts),0.9864
+spearman rank correlation,0.9846
+pearson correlation of logs,0.986
+median ratio CBP 2023 / QCEW 2025,0.9403
+mean ratio,0.9543
+min ratio,0.25
+max ratio,3.5
+sum CBP (these counties),459499.0
+sum QCEW (these counties),511031.0
+Benton CBP 2023,406.0
+Benton QCEW 2025,436.0
+Benton ratio,0.9312

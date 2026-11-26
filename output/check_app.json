@@ -1,0 +1,76 @@
+{
+ "flow_questions": 10,
+ "flow_total_questions": 14,
+ "contrast": {
+  "body text on the solid page and on white boxes": [
+   14.04,
+   16.35
+  ],
+  "captions on the solid page and on white boxes": [
+   8.32,
+   9.69
+  ],
+  "table text (lighter rows, darker rows)": [
+   15.66,
+   13.16
+  ],
+  "table header text and its small unit line": [
+   11.51,
+   6.82
+  ],
+  "chart labels, ticks and titles (transparent charts on the solid page)": [
+   14.04,
+   14.04
+  ],
+  "the four area labels of 'Pay against rent' on their tints": [
+   6.41,
+   5.96,
+   7.65,
+   7.06
+  ],
+  "the rank numbers on the top-county markers (white on the top color) and in the key": [
+   4.97
+  ],
+  "text on the answer cards and buttons": [
+   11.51,
+   8.24
+  ],
+  "text on the gold, silver and bronze cards": [
+   8.56,
+   9.92,
+   6.77
+  ],
+  "banner text and caption text (light on dark navy)": [
+   12.35,
+   15.35
+  ],
+  "the coat-of-arms name (gold) and motto (light) on the dark plaque": [
+   12.35,
+   15.35
+  ],
+  "section headings (large) on the solid page and on white boxes": [
+   11.26,
+   13.11
+  ],
+  "the page title in gold on the banner": [
+   9.74
+  ]
+ },
+ "avg_trade_random": 9.591,
+ "card_appearances": {
+  "most": 5,
+  "repeat_share_with_3": 1.0,
+  "repeat_share_with_5": 0.0
+ },
+ "questions_total": {
+  "avg": 12.94,
+  "min": 10,
+  "max": 14
+ },
+ "music": {
+  "kb": 382,
+  "seconds": 57.6
+ },
+ "passed": 176,
+ "total": 176
+}

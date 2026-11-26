@@ -1,0 +1,10 @@
+step,rows,cols,control
+start (raw file),4204,38,1759298
+1 FILTER agglvl_code 74,4021,38,587079
+2 FILTER own_code 5,3257,38,585937
+3 FILTER area_fips ending 999,3206,38,513201
+4 GEOID,3206,39,513201
+5 qcew_fin_pay,3206,40,513201
+6 qcew_fin_emp,3206,41,513201
+7 qcew_fin_estab,3206,42,513201
+8 qcew_year,3206,43,513201

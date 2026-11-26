@@ -1,0 +1,61 @@
+county,rank,factor,value_shown,points_added
+"#1 Lincoln County, SD",1,Rent burden,16.5%,16.338134950720242
+"#2 Douglas County, CO",2,Rent burden,18.9%,15.415718979024515
+"#3 Stark County, ND",3,Rent burden,17.0%,16.173869092747033
+"#4 Dallas County, IA",4,Rent burden,17.2%,16.060146575688652
+"#5 Delaware County, OH",5,Rent burden,16.4%,16.37604245640637
+"#6 Burleigh County, ND",6,Rent burden,18.2%,15.73161485974223
+"#7 Washington County, MN",7,Rent burden,22.3%,12.850644427596666
+"#8 Hamilton County, IN",8,Rent burden,18.9%,15.428354814253224
+"#9 Broomfield County, CO",9,Rent burden,22.1%,13.002274450341169
+"#10 Boone County, IN",10,Rent burden,22.5%,12.699014404852162
+"#1 Lincoln County, SD",1,Finance jobs,31.2,16.590851655294415
+"#2 Douglas County, CO",2,Finance jobs,20.1,15.52944149608289
+"#3 Stark County, ND",3,Finance jobs,18.1,14.493303007328784
+"#4 Dallas County, IA",4,Finance jobs,22.6,16.08541824614607
+"#5 Delaware County, OH",5,Finance jobs,14.9,12.041950972959313
+"#6 Burleigh County, ND",6,Finance jobs,22.8,16.098054081374777
+"#7 Washington County, MN",7,Finance jobs,16.7,13.697245387920141
+"#8 Hamilton County, IN",8,Finance jobs,23.2,16.161233257518322
+"#9 Broomfield County, CO",9,Finance jobs,16.0,13.16654030831438
+"#10 Boone County, IN",10,Finance jobs,14.2,11.511245893353552
+"#1 Lincoln County, SD",1,Finance salary,"$111,458",13.798332069749812
+"#2 Douglas County, CO",2,Finance salary,"$150,826",15.82006570634319
+"#3 Stark County, ND",3,Finance salary,"$87,729",9.527419762446298
+"#4 Dallas County, IA",4,Finance salary,"$129,124",15.112458933535509
+"#5 Delaware County, OH",5,Finance salary,"$136,638",15.44099064948193
+"#6 Burleigh County, ND",6,Finance salary,"$93,125",11.132170836492293
+"#7 Washington County, MN",7,Finance salary,"$122,672",14.8091988880465
+"#8 Hamilton County, IN",8,Finance salary,"$120,264",14.61966135961587
+"#9 Broomfield County, CO",9,Finance salary,"$181,616",16.262319939347993
+"#10 Boone County, IN",10,Finance salary,"$131,864",15.226181450593884
+"#1 Lincoln County, SD",1,Job market,1.6%,16.641337386018236
+"#2 Douglas County, CO",2,Job market,2.9%,12.175888799786152
+"#3 Stark County, ND",3,Job market,1.5%,16.654030831437957
+"#4 Dallas County, IA",4,Job market,2.2%,15.862685043389487
+"#5 Delaware County, OH",5,Job market,2.8%,13.046937151949086
+"#6 Burleigh County, ND",6,Job market,1.7%,16.590563165905632
+"#7 Washington County, MN",7,Job market,2.4%,15.335381464413722
+"#8 Hamilton County, IN",8,Job market,2.5%,15.080603224128964
+"#9 Broomfield County, CO",9,Job market,3.0%,11.217692512656543
+"#10 Boone County, IN",10,Job market,2.5%,15.080603224128964
+"#1 Lincoln County, SD",1,Disaster risk,5,10.60859854829704
+"#2 Douglas County, CO",2,Disaster risk,3,14.708404802744424
+"#3 Stark County, ND",3,Disaster risk,2,16.666666666666668
+"#4 Dallas County, IA",4,Disaster risk,7,7.3659480375898285
+"#5 Delaware County, OH",5,Disaster risk,3,14.708404802744424
+"#6 Burleigh County, ND",6,Disaster risk,3,14.708404802744424
+"#7 Washington County, MN",7,Disaster risk,3,14.708404802744424
+"#8 Hamilton County, IN",8,Disaster risk,5,10.60859854829704
+"#9 Broomfield County, CO",9,Disaster risk,2,16.666666666666668
+"#10 Boone County, IN",10,Disaster risk,4,12.546020957235912
+"#1 Lincoln County, SD",1,Growth,+24.2,16.047510740459945
+"#2 Douglas County, CO",2,Growth,+13.1,14.265857973212029
+"#3 Stark County, ND",3,Growth,+9.3,13.002274450341169
+"#4 Dallas County, IA",4,Growth,+18.0,15.27672479150872
+"#5 Delaware County, OH",5,Growth,+11.8,13.987869598180442
+"#6 Burleigh County, ND",6,Growth,+5.5,10.702552438716198
+"#7 Washington County, MN",7,Growth,+10.6,13.545615365175639
+"#8 Hamilton County, IN",8,Growth,+7.5,11.953500126358353
+"#9 Broomfield County, CO",9,Growth,+9.4,13.052817791256
+"#10 Boone County, IN",10,Growth,+27.9,16.287591609805407

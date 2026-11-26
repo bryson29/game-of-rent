@@ -1,0 +1,158 @@
+{
+ "chart1_top10_default": {
+  "title": "Chart 1: why each county made your top 10",
+  "marks": 60,
+  "smallest": 7.3659480375898285,
+  "largest": 16.666666666666668,
+  "x_axis": "starts at 0, ends at 100 (points)",
+  "y_axis": "10 counties, rank 1 at the top",
+  "counties": 10,
+  "height_px": 640,
+  "totals": [
+   90.0248,
+   87.9154,
+   86.5176,
+   85.7634,
+   85.6022,
+   84.9634,
+   84.9465,
+   83.852,
+   83.3683,
+   83.3507
+  ],
+  "caption": "Each bar is a county's fit score split into the points each factor adds. n = 10 counties of 1,320 ranked. Sources and dates: How this works page. Data table built 2026-11-24.",
+  "data_file": "output/charts/chart1_top10_default.csv",
+  "picture": "output/charts/chart1_top10_default.png"
+ },
+ "chart2_pay_against_rent_default": {
+  "title": "Chart 2: pay against rent",
+  "marks": 1310,
+  "smallest": 43893.0,
+  "largest": 243046.0,
+  "x_axis": "starts at 9.5, ends at 51.55 (rent burden, % of income)",
+  "y_axis": "starts at 31944.0, ends at 254995.0 (finance salary, dollars)",
+  "n_ranked": 1320,
+  "n_drawn_ranked": 1320,
+  "n_ranked_left_off": 0,
+  "top_key": [
+   [
+    1,
+    "Lincoln County, SD"
+   ],
+   [
+    2,
+    "Douglas County, CO"
+   ],
+   [
+    3,
+    "Stark County, ND"
+   ],
+   [
+    4,
+    "Dallas County, IA"
+   ],
+   [
+    5,
+    "Delaware County, OH"
+   ],
+   [
+    6,
+    "Burleigh County, ND"
+   ],
+   [
+    7,
+    "Washington County, MN"
+   ],
+   [
+    8,
+    "Hamilton County, IN"
+   ],
+   [
+    9,
+    "Broomfield County, CO"
+   ],
+   [
+    10,
+    "Boone County, IN"
+   ]
+  ],
+  "top_drawn": 10,
+  "home_in_top": false,
+  "home_drawn": false,
+  "median_rent_burden": 26.243831076815844,
+  "median_finance_pay": 83176.0,
+  "n_outside": 10,
+  "largest_outside": [
+   "New York County, NY",
+   60.0423689320344,
+   454713.0
+  ],
+  "x_smallest": 11.05579855489234,
+  "x_largest": 49.98797324360705,
+  "height_px": 820,
+  "caption": "Each dot is one ranked county (n = 1,310 dots drawn of 1,320 ranked; 10 fall outside the axes, the largest is New York County, NY). Crimson numbered markers are the top 10 (key: 1 Lincoln County, SD; 2 Douglas County, CO; 3 Stark County, ND; 4 Dallas County, IA; 5 Delaware County, OH; 6 Burleigh County, ND; 7 Washington County, MN; 8 Hamilton County, IN; 9 Broomfield County, CO; 10 Boone County, IN). The dashed lines are the median rent burden and the median finance salary of the counties drawn. Finance salary: BLS QCEW 2025. Rent burden: Zillow Observed Rent Index (September 2026) and USDA ERS median household income (2022). Data table built 2026-11-24.",
+  "data_file": "output/charts/chart2_pay_against_rent_default.csv",
+  "picture": "output/charts/chart2_pay_against_rent_default.png"
+ },
+ "chart3_compare_benton_pulaski": {
+  "title": "Chart 3: who wins on each factor",
+  "marks": 12,
+  "smallest": 23.132609410990458,
+  "largest": 92.74578428253261,
+  "x_axis": "starts at 0, ends at 100 (score among US counties with data, 100 is best)",
+  "y_axis": "6 factors",
+  "n_by_factor": {
+   "Rent burden": 1358,
+   "Finance jobs": 3022,
+   "Finance salary": 2541,
+   "Job market": 3212,
+   "Disaster risk": 3211,
+   "Growth": 3144
+  },
+  "height_px": 600,
+  "caption": "Same 0-to-100 score the fit score uses, computed among every county with a value for that factor (100 is best). Counties with a value: Rent burden 1,358; Finance jobs 3,022; Finance salary 2,541; Job market 3,212; Disaster risk 3,211; Growth 3,144. Data table built 2026-11-24.",
+  "data_file": "output/charts/chart3_compare_benton_pulaski.csv",
+  "picture": "output/charts/chart3_compare_benton_pulaski.png"
+ },
+ "chart4_rent_benton_pulaski": {
+  "title": "Chart 4: rent over time",
+  "marks": 282,
+  "smallest": 769.0140397795737,
+  "largest": 1608.5373508359953,
+  "x_axis": "starts 2015-01-31, ends 2026-09-30 (month)",
+  "y_axis": "starts at 600.0, ends at 1800.0 (dollars; a line chart, so it does not start at 0)",
+  "drawn": [
+   [
+    "Benton County",
+    "2015-01-31",
+    "2026-09-30"
+   ],
+   [
+    "Pulaski County",
+    "2015-01-31",
+    "2026-09-30"
+   ]
+  ],
+  "height_px": 600,
+  "caption": "Monthly rent, 2015-01-31 to 2026-09-30. Source: Zillow Observed Rent Index, county file, pulled 2026-11-03.",
+  "data_file": "output/charts/chart4_rent_benton_pulaski.csv",
+  "picture": "output/charts/chart4_rent_benton_pulaski.png"
+ },
+ "chart5_map_default": {
+  "title": "Chart 5: map of fit scores, top 25 highlighted",
+  "marks": 3222,
+  "smallest": 8.282278163389915,
+  "largest": 90.02476535053968,
+  "x_axis": "US counties, Albers USA projection",
+  "y_axis": "fit score 0 to 100 (color scale)",
+  "top": 25,
+  "ranked_drawn": 1320,
+  "not_ranked_drawn": 1902,
+  "home_drawn": false,
+  "not_in_map_file": 0,
+  "height_px": 800,
+  "caption": "Fit score of every ranked county (1,320); the top 25 are outlined in blue, the star is #1, gray counties are not ranked (no data for a factor you chose). Boundaries: Census Bureau 2025. Data table built 2026-11-24.",
+  "data_file": "output/charts/chart5_map_default.csv",
+  "picture": "output/charts/chart5_map_default.png"
+ }
+}

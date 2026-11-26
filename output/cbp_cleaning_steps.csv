@@ -1,0 +1,7 @@
+step,rows,cols,control
+start (raw file),1100961,23,48781109
+1 build GEOID,1100961,24,48781109
+2 FILTER county rows only,1090436,24,48554430
+3 FILTER naics 52----,3022,24,459502
+4 FILTER all-sizes total,3022,24,459502
+5 cbp_fin_estab_2023,3022,25,459502

@@ -1,0 +1,247 @@
+{
+ "check1": {
+  "order": [
+   "finance_pay",
+   "finance_jobs",
+   "rent_burden",
+   "unemployment",
+   "growth",
+   "disaster_risk"
+  ],
+  "weights": [
+   6,
+   5,
+   4,
+   3,
+   2,
+   1
+  ],
+  "percents": [
+   28.6,
+   23.8,
+   19.0,
+   14.3,
+   9.5,
+   4.8
+  ]
+ },
+ "check2": {
+  "ranked": 1320,
+  "left_out": 1902,
+  "by_factor": {
+   "rent_burden": {
+    "blank": 1864,
+    "only_this_factor": 1147
+   },
+   "finance_jobs": {
+    "blank": 200,
+    "only_this_factor": 0
+   },
+   "finance_pay": {
+    "blank": 681,
+    "only_this_factor": 38
+   },
+   "unemployment": {
+    "blank": 10,
+    "only_this_factor": 0
+   },
+   "disaster_risk": {
+    "blank": 11,
+    "only_this_factor": 0
+   },
+   "growth": {
+    "blank": 78,
+    "only_this_factor": 0
+   }
+  },
+  "top10": [
+   {
+    "rank": 1,
+    "GEOID": "46083",
+    "county": "Lincoln County",
+    "state": "SD",
+    "fit_score": 90.02476535053968
+   },
+   {
+    "rank": 2,
+    "GEOID": "08035",
+    "county": "Douglas County",
+    "state": "CO",
+    "fit_score": 87.9153777571932
+   },
+   {
+    "rank": 3,
+    "GEOID": "38089",
+    "county": "Stark County",
+    "state": "ND",
+    "fit_score": 86.5175638109679
+   },
+   {
+    "rank": 4,
+    "GEOID": "19049",
+    "county": "Dallas County",
+    "state": "IA",
+    "fit_score": 85.76338162785827
+   },
+   {
+    "rank": 5,
+    "GEOID": "39041",
+    "county": "Delaware County",
+    "state": "OH",
+    "fit_score": 85.60219563172156
+   },
+   {
+    "rank": 6,
+    "GEOID": "38015",
+    "county": "Burleigh County",
+    "state": "ND",
+    "fit_score": 84.96336018497554
+   },
+   {
+    "rank": 7,
+    "GEOID": "27163",
+    "county": "Washington County",
+    "state": "MN",
+    "fit_score": 84.9464903358971
+   },
+   {
+    "rank": 8,
+    "GEOID": "18057",
+    "county": "Hamilton County",
+    "state": "IN",
+    "fit_score": 83.85195133017177
+   },
+   {
+    "rank": 9,
+    "GEOID": "08014",
+    "county": "Broomfield County",
+    "state": "CO",
+    "fit_score": 83.36831166858275
+   },
+   {
+    "rank": 10,
+    "GEOID": "18011",
+    "county": "Boone County",
+    "state": "IN",
+    "fit_score": 83.35065753996989
+   }
+  ],
+  "benton": {
+   "rank": 87,
+   "fit": 70.37518544554642,
+   "scores": {
+    "rent_burden": 76.95223654283548,
+    "finance_jobs": 55.11751326762699,
+    "finance_pay": 71.32018209408194,
+    "unemployment": 92.01228878648233,
+    "disaster_risk": 35.49180327868852,
+    "growth": 91.3570887035633
+   },
+   "values": {
+    "rent_burden": 22.332864365880216,
+    "finance_jobs": 12.62571291741042,
+    "finance_pay": 96387.0,
+    "unemployment": 2.4000000000000004,
+    "disaster_risk": 8.0,
+    "growth": 17.78795021861764
+   }
+  }
+ },
+ "ends": [
+  [
+   "rent_burden",
+   1,
+   100.0,
+   1,
+   0.0
+  ],
+  [
+   "finance_jobs",
+   1,
+   100.0,
+   1,
+   0.0
+  ],
+  [
+   "finance_pay",
+   1,
+   100.0,
+   1,
+   0.0
+  ],
+  [
+   "unemployment",
+   1,
+   100.0,
+   1,
+   0.0
+  ],
+  [
+   "disaster_risk",
+   137,
+   100.0,
+   1,
+   0.0
+  ],
+  [
+   "growth",
+   1,
+   100.0,
+   1,
+   0.0
+  ]
+ ],
+ "check4": {
+  "washington": 24.95645566888822,
+  "pulaski": 153.8207088154107,
+  "rank_with_distance": 12,
+  "ranked_with_distance": 1320
+ },
+ "check5": [
+  {
+   "rank": 1,
+   "county": "Western Connecticut Planning Region",
+   "state": "CT",
+   "finance_pay_value": 469626.0
+  },
+  {
+   "rank": 2,
+   "county": "New York County",
+   "state": "NY",
+   "finance_pay_value": 454713.0
+  },
+  {
+   "rank": 3,
+   "county": "San Francisco County",
+   "state": "CA",
+   "finance_pay_value": 407326.0
+  },
+  {
+   "rank": 4,
+   "county": "San Mateo County",
+   "state": "CA",
+   "finance_pay_value": 402333.0
+  },
+  {
+   "rank": 5,
+   "county": "Teton County",
+   "state": "WY",
+   "finance_pay_value": 381831.0
+  }
+ ],
+ "check6": {
+  "max_diff_x2": 2.842170943040401e-14
+ },
+ "check7": {
+  "bands": {
+   "1": 443,
+   "2": 390,
+   "3": 1011,
+   "4": 1307
+  },
+  "blank": 71,
+  "big_city_counties_scoring_100": 443
+ },
+ "passed": 71,
+ "total": 71
+}

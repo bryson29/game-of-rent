@@ -1,0 +1,7 @@
+factor,label,unit,direction,source_and_date,counties_with_value,counties_blank,min,median,max,benton_value,benton_percentile_below,percentile_n
+rent_burden_pct,Rent burden,percent of income,lower is better,"Zillow Observed Rent Index, Sept 2026 (pulled 2026-11-03); USDA ERS median household income, 2022",1358,1864,11.05579855489234,26.286527092508805,130.51869024050063,22.332864365880216,22.97,1358
+finance_jobs_per_10k,"Finance establishments per 10,000 residents","establishments per 10,000",higher is better,Census County Business Patterns 2023 (NAICS 52); Census population estimates 2024,3022,200,1.5953416025206395,12.232647800636862,58.50804485616773,12.62571291741042,53.08,3022
+finance_pay,Finance pay,dollars per year,higher is better,"BLS Quarterly Census of Employment and Wages, 2025 annual average, private NAICS 52",2541,681,30182.0,73017.0,469626.0,96387.0,83.47,2541
+unemployment_pct,Unemployment rate,percent,lower is better,"USDA Economic Research Service, 2023",3212,10,0.3,3.4000000000000004,17.3,2.4000000000000004,10.27,3212
+disaster_count,Disaster declarations,count,lower is better,"FEMA OpenFEMA disaster declarations naming the county, 2015 to Oct 2026 (pulled 2026-11-03)",3211,11,1.0,6.0,33.0,8.0,58.55,3211
+growth_per_1000,"Net domestic movers per 1,000","per 1,000 residents",higher is better,"Census population estimates, 2024",3144,78,-78.78787878787878,1.899517022797809,62.5,17.78795021861764,92.72,3144

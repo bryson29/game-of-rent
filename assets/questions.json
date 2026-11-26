@@ -1,0 +1,173 @@
+{
+ "_comment": "Every question and answer text of the quiz and the welcome screen. Edit here; nothing else in the code needs to change. 'cards' holds several versions of each trade-off scenario (plain words with a light medieval touch; the question prompts keep the full medieval style) per factor (at least three; five now, because one factor can be on screen up to five times in one quiz): a factor's versions are used in a random order and none repeats until all have been shown in one quiz. Pair keys are 'factor_a|factor_b' in the order of factors.py; a pair may add 'card_a' / 'card_b' to replace the scenario text of that factor in that pair.",
+ "welcome": {
+  "title": "The Game of Rent",
+  "subtitle": "Where should a finance graduate live?",
+  "text": "Answer a few short questions about where you want to live and what matters most to you. The site then ranks every county in the United States for you, shows the best ones on a map, and lets you compare any two counties.",
+  "begin": "Begin",
+  "skip": "Skip the questions and set the weights myself"
+ },
+ "home": {
+  "question": "Where is home (family, or where you grew up)?",
+  "help": "Pick a state, then a county, or say that home doesn't matter to you.",
+  "none_card": "Home doesn't matter to me",
+  "use_button": "This is my home county"
+ },
+ "distance": {
+  "question": "Do you want to live close to home?",
+  "cards": {
+   "6": "Yes, it matters a lot",
+   "3": "It would be nice",
+   "0": "No, it doesn't matter"
+  }
+ },
+ "place": {
+  "question": "What kind of place do you want to live in?",
+  "cards": {
+   "1": "Big city (metro area of 1 million or more)",
+   "2": "Mid-size city (metro area of 250,000 to 1 million)",
+   "3": "Small city or town (metro or micro area under 250,000)",
+   "4": "Countryside (outside any metro or micro area)",
+   "0": "No preference"
+  }
+ },
+ "place_weight": {
+  "question": "How much does that matter?",
+  "cards": {
+   "6": "A lot",
+   "3": "A little"
+  }
+ },
+ "tradeoff": {
+  "help": "Each question puts two of your priorities side by side. Your choices sort them from most to least important, so we only ask the pairs we need. There is no wrong answer."
+ },
+ "cards": {
+  "rent_burden": {
+   "versions": [
+    "A town where rent is cheap and your coin goes far (rent takes a small share of income)",
+    "A snug cottage you can easily afford (low rent compared with income)",
+    "A landlord who asks only a fair tithe for a sound roof (low rent compared with income)",
+    "A tidy lodging that leaves coins to spare each month (rent is a small share of income)",
+    "A village where one salary covers the rent with ease (low rent compared with income)"
+   ]
+  },
+  "finance_jobs": {
+   "versions": [
+    "A market town full of banks and insurers (many finance and insurance businesses)",
+    "A busy town where bankers and insurers keep shop on every street (many finance firms)",
+    "A walled city with many finance firms eager to hire you (many finance and insurance businesses)",
+    "A harbor town with banks, brokers, and insurers on every corner (many finance and insurance businesses)",
+    "A great fair where banks and insurers set up stalls (many finance and insurance firms)"
+   ]
+  },
+  "finance_pay": {
+   "versions": [
+    "A lord who pays his stewards in gold (high finance salary)",
+    "A bank that pays its clerks well, with a heavy purse each season (high finance salary)",
+    "A finance firm that pays its people in shining coin (high finance salary)",
+    "A guild that pays its clerks in good silver (high finance salary)",
+    "A trade where a finance worker earns more than most nobles (high finance salary)"
+   ]
+  },
+  "unemployment": {
+   "versions": [
+    "A realm where anyone who wants work finds it by morning (low unemployment)",
+    "A kingdom where the guild halls are always hiring (low unemployment, a strong job market)",
+    "A shire where hardly anyone is out of work (low unemployment)",
+    "A county where every smith, scribe, and carter has steady work (low unemployment)",
+    "A busy market where employers are always seeking hired hands (low unemployment)"
+   ]
+  },
+  "disaster_risk": {
+   "versions": [
+    "A calm valley where floods, fires, and storms seldom strike (few federal disaster declarations)",
+    "A sturdy hill town that rarely sees flood or fire (few disaster declarations)",
+    "A quiet vale where storms pass by and the harvest stays safe (few federal disaster declarations)",
+    "A castle on high ground, safe from rising rivers and wildfire (few federal disaster declarations)",
+    "A peaceful dale where floods, fires, and gales are rare (few disaster declarations)"
+   ]
+  },
+  "growth": {
+   "versions": [
+    "A rising town that newcomers flock to, with more arriving than leaving (strong growth)",
+    "A busy crossroads where settlers build a new house every month (more people moving in than out)",
+    "A young city whose gates are always full of new arrivals (growing, with more movers in than out)",
+    "A thriving borough where more folk ride in each year than ride out (strong growth)",
+    "A new town whose streets fill with settlers every spring (more people moving in than out)"
+   ]
+  }
+ },
+ "pairs": {
+  "rent_burden|finance_jobs": {
+   "question": "You must choose where to settle. Which town calls to you?"
+  },
+  "rent_burden|finance_pay": {
+   "question": "Two offers arrive by raven. Which would you take?"
+  },
+  "rent_burden|unemployment": {
+   "question": "The harvest is in and it is time to pick a home. Which do you choose?"
+  },
+  "rent_burden|disaster_risk": {
+   "question": "Both towns have their charms. Which matters more to you?"
+  },
+  "rent_burden|growth": {
+   "question": "A mason waits to build your hall. In which town?"
+  },
+  "finance_jobs|finance_pay": {
+   "question": "A clerk's life can look two ways. Which do you prefer?"
+  },
+  "finance_jobs|unemployment": {
+   "question": "Two market towns invite you. Which do you pick?"
+  },
+  "finance_jobs|disaster_risk": {
+   "question": "Choose your town for the next few winters."
+  },
+  "finance_jobs|growth": {
+   "question": "Where would you rather plant your banner?"
+  },
+  "finance_pay|unemployment": {
+   "question": "A herald offers you a choice of posts. Which?"
+  },
+  "finance_pay|disaster_risk": {
+   "question": "Weigh your wages against the weather. Which do you take?"
+  },
+  "finance_pay|growth": {
+   "question": "Which road looks better to a young clerk?"
+  },
+  "unemployment|disaster_risk": {
+   "question": "Both are good places to be. Which matters more?"
+  },
+  "unemployment|growth": {
+   "question": "A scribe asks where you will settle. Which?"
+  },
+  "disaster_risk|growth": {
+   "question": "Calm or crowded with newcomers? Choose."
+  }
+ },
+ "weight_help": {
+  "rent_burden": "A higher number makes cheaper rent count more.",
+  "finance_jobs": "A higher number makes more finance businesses count more.",
+  "finance_pay": "A higher number makes higher finance salary count more.",
+  "unemployment": "A higher number makes a strong job market count more.",
+  "disaster_risk": "A higher number makes fewer disasters count more.",
+  "growth": "A higher number makes a growing population count more.",
+  "home_distance": "A higher number makes being close to home count more.",
+  "place_size": "A higher number makes matching your place size count more."
+ },
+ "mottos": {
+  "rent_burden": "A full purse is the best roof.",
+  "finance_jobs": "Many doors, many chances.",
+  "finance_pay": "Worth my weight in gold.",
+  "unemployment": "Work waits where the forge is hot.",
+  "disaster_risk": "Steady walls, steady heart.",
+  "growth": "Raise the banner and ride on.",
+  "home_distance": "Near the hearth, near the heart.",
+  "place_size": "Three towers, one true home."
+ },
+ "results": {
+  "banner": "Your coat of arms and weights",
+  "summary": "Your answers",
+  "from_answers": "Set by your answers",
+  "custom": "Set by you (you changed them)"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "file": "output/fit_check.xlsx",
+ "counties": 1320,
+ "formulas_per_sheet": {
+  "data": 0,
+  "scores": 14527,
+  "compare": 9244
+ },
+ "formulas_unreadable": 0,
+ "emulated_score_max_diff_vs_python": 0.0,
+ "emulated_fit_max_diff_vs_python": 0.0,
+ "benton_row_scores_and_compare": 49,
+ "benton_python_fit": 70.37518544554642,
+ "benton_python_rank": 87,
+ "first_score_formula": "=IF(COUNTIFS(data!D$2:D$1321,\"<\"&data!D2)+COUNTIFS(data!D$2:D$1321,\">\"&data!D2)=0,100,100*COUNTIFS(data!D$2:D$1321,\">\"&data!D2)/(COUNTIFS(data!D$2:D$1321,\"<\"&data!D2)+COUNTIFS(data!D$2:D$1321,\">\"&data!D2)))",
+ "first_fit_formula": "=SUMPRODUCT($D$2:$I$2,D6:I6)/$J$2",
+ "last_row": 1325
+}

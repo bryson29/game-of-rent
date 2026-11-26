@@ -1,0 +1,10 @@
+# Theme (handoff 06): light stone panel, dark ink, crimson accents. theme.py draws the night sky around the panel.
+[theme]
+base = "light"
+backgroundColor = "#E3E8EF"
+secondaryBackgroundColor = "#D2D9E4"
+textColor = "#17202F"
+primaryColor = "#8B1E1E"
+
+[client]
+showSidebarNavigation = false
