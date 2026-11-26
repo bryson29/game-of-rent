@@ -2,7 +2,7 @@
 
 A website that helps a finance graduate choose where in the United States to live. The visitor answers a few questions (home county, how much distance and city size matter, and which of seven priorities matter most), and the site ranks all 1,320 counties that have data for every factor chosen with a fit score from 0 to 100. Every number on the site is computed from the data files in this repository; the weights shown on the page are exactly the weights used in the score.
 
-**Live site:** _(address added after the site is deployed on Streamlit Community Cloud)_
+**Live site:** https://game-of-rent-ijbjnb2dnozmsyzto3bezk.streamlit.app
 
 ## Run it on your own computer
 
