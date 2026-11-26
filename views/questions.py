@@ -25,31 +25,48 @@ def back():
         AC.go("welcome")
 
 
+def _stale(stage):
+    """True when a click arrives for a question the visitor has already answered. That happens when a button is pressed twice before the page
+    has redrawn (a slow connection makes it likely): the second click must do nothing, not raise an error."""
+    return st.session_state["quiz"]["stage"] != stage
+
+
 def pick_home(geoid):
+    if _stale(Q.HOME):
+        return
     _record()
     Q.answer_home(st.session_state["quiz"], geoid)
 
 
 def pick_distance(weight):
+    if _stale(Q.DISTANCE):
+        return
     _record()
     Q.answer_distance(st.session_state["quiz"], weight)
 
 
 def pick_place(pref):
+    if _stale(Q.PLACE):
+        return
     _record()
     Q.answer_place(st.session_state["quiz"], pref)
     _maybe_finish()
 
 
 def pick_place_weight(weight):
+    if _stale(Q.PLACE_WEIGHT):
+        return
     _record()
     Q.answer_place_weight(st.session_state["quiz"], weight)
     _maybe_finish()
 
 
 def pick_trade(factor):
+    quiz = st.session_state["quiz"]
+    if _stale(Q.TRADE) or factor not in (Q.current_pair(quiz)["left"], Q.current_pair(quiz)["right"]):
+        return                                       # a stale click: the pair on the screen has already been answered
     _record()
-    Q.answer_trade(st.session_state["quiz"], factor)
+    Q.answer_trade(quiz, factor)
     _maybe_finish()
 
 

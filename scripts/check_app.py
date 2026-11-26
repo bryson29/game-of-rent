@@ -176,6 +176,28 @@ say()
 # =========================================================================== 2. the questions, answered in a fixed way
 say("## 2. The questions, answered in a fixed way")
 at = new_app(seed=20261124)
+def _stale_click_script(root):
+    import sys
+    sys.path.insert(0, root)
+    import streamlit as st
+    import quiz as Q
+    from views import questions as V
+    st.session_state["quiz"] = Q.new_state(1)
+    st.session_state["quiz_history"] = []
+    done = []
+    for f, a in ((V.pick_place, (2,)), (V.pick_place_weight, (6,)), (V.pick_distance, (6,)), (V.pick_trade, ("rent_burden",))):
+        f(*a)                                         # the quiz is at the home question, so each of these is a stale click
+        done.append(st.session_state["quiz"]["stage"])
+    V.pick_home(None)                                 # a real answer moves on ...
+    V.pick_home(None)                                 # ... and the same click arriving again is ignored
+    st.write(f"stale-ok {done} {st.session_state['quiz']['stage']} {len(st.session_state['quiz_history'])}")
+
+
+_st = AppTest.from_function(_stale_click_script, args=(str(C),), default_timeout=60).run()
+check("a click that arrives after its question was answered (a double click on a slow connection) is ignored: no exception, no change of stage, and one answer is recorded once (handoff 09, from the cloud log)",
+      not _st.exception and [m.value for m in _st.markdown] == ["stale-ok ['home', 'home', 'home', 'home'] place 1"])
+
+
 at = click(at, "begin")
 check("Begin opens question 1 (home) with a progress line 'Question 1 of at most 14', a Back button and answer cards",
       [h.value for h in at.header] == ["Where is home (family, or where you grew up)?"] and any(c.value == "Question 1 of at most 14" for c in at.caption) and

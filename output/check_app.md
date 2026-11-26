@@ -9,6 +9,7 @@
 - **PASS** the mute button is always on screen: its script runs on every screen and remembers the choice for the session (sessionStorage)
 
 ## 2. The questions, answered in a fixed way
+- **PASS** a click that arrives after its question was answered (a double click on a slow connection) is ignored: no exception, no change of stage, and one answer is recorded once (handoff 09, from the cloud log)
 - **PASS** Begin opens question 1 (home) with a progress line 'Question 1 of at most 14', a Back button and answer cards
 - **PASS** clicking Begin turns the music on (an audio element that loops and autoplays appears)
 - **PASS** Back on the first question returns to the welcome
@@ -211,4 +212,4 @@
 - **PASS** 'County, ST' labels are unique (3,222)
 
 ## Summary
-176 of 176 checks passed.
+177 of 177 checks passed.
