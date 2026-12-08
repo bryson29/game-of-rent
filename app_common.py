@@ -61,6 +61,15 @@ def go(screen: str) -> None:
     st.session_state["screen"] = screen
 
 
+def reset_filters() -> None:
+    """Show top 10, every state, no distance limit: the kept values and the widgets that show them. Without this a filter stays on, unseen,
+    after "Start over" (Streamlit forgets the widgets while the results screen is hidden, but not the values they set)."""
+    ss = st.session_state
+    for name, value in (("top_n", 10), ("filter_states", []), ("within_miles", NO_LIMIT_MILES)):
+        ss[name] = value
+        ss[f"{name}_box"] = list(value) if isinstance(value, list) else value
+
+
 def begin_quiz() -> None:
     ss = st.session_state
     ss["quiz"] = Q.new_state(ss["seed"])
@@ -80,6 +89,7 @@ def skip_quiz() -> None:
     ss["music_on"] = True
     ss["panel_open"] = True
     ss["skipped"] = True
+    reset_filters()
     go("results")
 
 
@@ -93,6 +103,7 @@ def start_over() -> None:
     ss["seed"] = random.SystemRandom().randrange(1, 10**9)
     ss["controls_version"] += 1
     ss["skipped"] = False
+    reset_filters()
     go("welcome")
 
 
@@ -107,6 +118,7 @@ def finish_quiz() -> None:
     ss["controls_version"] += 1
     ss["panel_open"] = False
     ss["skipped"] = False
+    reset_filters()
     go("results")
 
 

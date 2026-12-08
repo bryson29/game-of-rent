@@ -244,5 +244,13 @@
 - **PASS** the cached question texts are read again when assets/questions.json changes (an update of a running app cannot leave old texts in memory)
 - **PASS** finding 11: the README says six priorities, ranks every county that has a value for each factor in use (1,320 with all six), and says Finance firms; CLAUDE.md's title says The Game of Rent
 
+## 16. The final audit fixes (handoff 10)
+- **PASS** fix 1: Show top 50 and Arkansas, then Start over and Skip: the #1 card is the national #1, no filter is on, and the boxes match: #1 Lincoln County, SD
+- **PASS** fix 1: after taking the quiz again the results have no filter on (state, distance) and show the top 10
+- **PASS** fix 2: the Puerto Rico caveat matches the data (78 left out for growth or finance firms; 71 for place size, 7 have a band)
+- **PASS** fix 3: the worked example shows weight 5 for each of the six factors, still 70.38 and rank 87
+
+- **PASS** fix 4: a strip at the top is kept for the music button (the page starts 52 px down, 42 px on a phone), and the empty header takes no space and no clicks
+
 ## Summary
-208 of 208 checks passed.
+213 of 213 checks passed.

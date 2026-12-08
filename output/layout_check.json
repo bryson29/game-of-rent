@@ -29,7 +29,7 @@
     {
      "label": "trade-off 1",
      "cards": 2,
-     "tallest": 117,
+     "tallest": 90,
      "ok": true
     },
     {
@@ -41,7 +41,7 @@
     {
      "label": "trade-off 3",
      "cards": 2,
-     "tallest": 90,
+     "tallest": 117,
      "ok": true
     },
     {
@@ -76,6 +76,12 @@
     },
     {
      "label": "trade-off 9",
+     "cards": 2,
+     "tallest": 90,
+     "ok": true
+    },
+    {
+     "label": "trade-off 10",
      "cards": 2,
      "tallest": 90,
      "ok": true
@@ -144,7 +150,7 @@
     "stored": "0",
     "label": "Music: on"
    },
-   "trade_off_questions": 9,
+   "trade_off_questions": 10,
    "results_overflow": false,
    "overlap_page": {
     "texts": 315,
@@ -188,6 +194,39 @@
     "position": "fixed",
     "on_top": true,
     "label": "Music: on"
+   },
+   "mute_clear": {
+    "positions": [
+     {
+      "at": 0,
+      "meets": false,
+      "on_top": true,
+      "gap": 5,
+      "page_ends_on_screen": true
+     },
+     {
+      "at": 0.35,
+      "meets": false,
+      "on_top": true,
+      "gap": 5,
+      "page_ends_on_screen": true
+     },
+     {
+      "at": 0.7,
+      "meets": false,
+      "on_top": true,
+      "gap": 5,
+      "page_ends_on_screen": true
+     },
+     {
+      "at": 1,
+      "meets": false,
+      "on_top": true,
+      "gap": 5,
+      "page_ends_on_screen": true
+     }
+    ],
+    "header_blocks": false
    },
    "map_controls": {
     "s0": 1246.1538461538462,
@@ -244,759 +283,12 @@
    ],
    "how_overflow": false,
    "map_ms": [
-    620,
-    569,
-    580,
-    570,
-    555
+    588,
+    557,
+    631,
+    553,
+    588
    ],
-   "skip_plaque": "BALANCED"
-  },
-  "1280": {
-   "questions": [
-    {
-     "label": "home",
-     "cards": 2,
-     "tallest": 83,
-     "ok": true
-    },
-    {
-     "label": "distance",
-     "cards": 3,
-     "tallest": 83,
-     "ok": true
-    },
-    {
-     "label": "place size",
-     "cards": 5,
-     "tallest": 90,
-     "ok": true
-    },
-    {
-     "label": "place size matters",
-     "cards": 2,
-     "tallest": 83,
-     "ok": true
-    },
-    {
-     "label": "trade-off 1",
-     "cards": 2,
-     "tallest": 117,
-     "ok": true
-    },
-    {
-     "label": "trade-off 2",
-     "cards": 2,
-     "tallest": 90,
-     "ok": true
-    },
-    {
-     "label": "trade-off 3",
-     "cards": 2,
-     "tallest": 90,
-     "ok": true
-    },
-    {
-     "label": "trade-off 4",
-     "cards": 2,
-     "tallest": 90,
-     "ok": true
-    },
-    {
-     "label": "trade-off 5",
-     "cards": 2,
-     "tallest": 117,
-     "ok": true
-    },
-    {
-     "label": "trade-off 6",
-     "cards": 2,
-     "tallest": 90,
-     "ok": true
-    },
-    {
-     "label": "trade-off 7",
-     "cards": 2,
-     "tallest": 90,
-     "ok": true
-    },
-    {
-     "label": "trade-off 8",
-     "cards": 2,
-     "tallest": 90,
-     "ok": true
-    },
-    {
-     "label": "trade-off 9",
-     "cards": 2,
-     "tallest": 90,
-     "ok": true
-    }
-   ],
-   "audio_before_begin": false,
-   "mute_label_before": "Music: after Begin",
-   "mute_box_welcome": {
-    "ok": true,
-    "box": [
-     1097,
-     10,
-     169,
-     37
-    ],
-    "position": "fixed",
-    "on_top": true,
-    "label": "Music: after Begin"
-   },
-   "fonts": {
-    "cinzel": true,
-    "decorative": true,
-    "garamond": false
-   },
-   "welcome_overflow": false,
-   "audio_after_begin": {
-    "paused": false,
-    "loop": true,
-    "duration": 57.6065,
-    "error": null,
-    "label": "Music: on"
-   },
-   "home_button_before": {
-    "disabled": true,
-    "border": "dashed",
-    "cursor": "not-allowed",
-    "background": "rgb(236, 238, 241)"
-   },
-   "state_search": {
-    "AR": [
-     "Arizona (AZ)",
-     "Arkansas (AR)",
-     "Delaware (DE)",
-     "Maryland (MD)",
-     "North Carolina (NC)",
-     "South Carolina (SC)",
-     "Rhode Island (RI)",
-     "California (CA)",
-     "New Hampshire (NH)"
-    ],
-    "Arkansas": [
-     "Arkansas (AR)"
-    ]
-   },
-   "muted": {
-    "paused": true,
-    "stored": "1",
-    "label": "Music: off"
-   },
-   "still_muted_after_questions": {
-    "paused": true,
-    "label": "Music: off"
-   },
-   "unmuted": {
-    "paused": false,
-    "stored": "0",
-    "label": "Music: on"
-   },
-   "trade_off_questions": 9,
-   "results_overflow": false,
-   "overlap_page": {
-    "texts": 315,
-    "overlaps": [],
-    "n": 0
-   },
-   "map_frame": {
-    "buttons_inside": true,
-    "buttons_corner": true,
-    "title_visible": true,
-    "title_above_frame": true,
-    "title_gap_to_frame": 10,
-    "gap_card_to_title": 36,
-    "frame": [
-     1158,
-     849
-    ],
-    "buttons": [
-     142,
-     41
-    ]
-   },
-   "scatter_labels": {
-    "texts": 29,
-    "overlaps": [],
-    "n": 0
-   },
-   "map_texts": {
-    "texts": 7,
-    "overlaps": [],
-    "n": 0
-   },
-   "mute_box_results": {
-    "ok": true,
-    "box": [
-     1162,
-     10,
-     104,
-     37
-    ],
-    "position": "fixed",
-    "on_top": true,
-    "label": "Music: on"
-   },
-   "map_controls": {
-    "s0": 1246.1538461538462,
-    "afterWheel": 1246.1538461538462,
-    "zin": 2492.3076923076924,
-    "zout": 1246.1538461538462,
-    "reset": 1246.1538461538462,
-    "button_px": [
-     46,
-     22
-    ],
-    "visible": true,
-    "left_of_plot": 1002,
-    "names": [
-     "Zoom in",
-     "Zoom out",
-     "Reset"
-    ]
-   },
-   "show_top_controls": 1,
-   "scatter_by_top": {
-    "25": {
-     "texts": 29,
-     "overlaps": [],
-     "n": 0,
-     "numbers": 10
-    },
-    "50": {
-     "texts": 29,
-     "overlaps": [],
-     "n": 0,
-     "numbers": 10
-    },
-    "10": {
-     "texts": 29,
-     "overlaps": [],
-     "n": 0,
-     "numbers": 10
-    }
-   },
-   "compare_overflow": false,
-   "compare_overlaps": {
-    "texts": 37,
-    "overlaps": [],
-    "n": 0
-   },
-   "score_axis_ticks": [
-    "0",
-    "20",
-    "40",
-    "60",
-    "80",
-    "100"
-   ],
-   "how_overflow": false,
-   "skip_plaque": "BALANCED"
-  },
-  "1024": {
-   "questions": [
-    {
-     "label": "home",
-     "cards": 2,
-     "tallest": 83,
-     "ok": true
-    },
-    {
-     "label": "distance",
-     "cards": 3,
-     "tallest": 83,
-     "ok": true
-    },
-    {
-     "label": "place size",
-     "cards": 5,
-     "tallest": 117,
-     "ok": true
-    },
-    {
-     "label": "place size matters",
-     "cards": 2,
-     "tallest": 83,
-     "ok": true
-    },
-    {
-     "label": "trade-off 1",
-     "cards": 2,
-     "tallest": 117,
-     "ok": true
-    },
-    {
-     "label": "trade-off 2",
-     "cards": 2,
-     "tallest": 117,
-     "ok": true
-    },
-    {
-     "label": "trade-off 3",
-     "cards": 2,
-     "tallest": 117,
-     "ok": true
-    },
-    {
-     "label": "trade-off 4",
-     "cards": 2,
-     "tallest": 117,
-     "ok": true
-    },
-    {
-     "label": "trade-off 5",
-     "cards": 2,
-     "tallest": 117,
-     "ok": true
-    },
-    {
-     "label": "trade-off 6",
-     "cards": 2,
-     "tallest": 117,
-     "ok": true
-    },
-    {
-     "label": "trade-off 7",
-     "cards": 2,
-     "tallest": 117,
-     "ok": true
-    },
-    {
-     "label": "trade-off 8",
-     "cards": 2,
-     "tallest": 117,
-     "ok": true
-    },
-    {
-     "label": "trade-off 9",
-     "cards": 2,
-     "tallest": 117,
-     "ok": true
-    },
-    {
-     "label": "trade-off 10",
-     "cards": 2,
-     "tallest": 117,
-     "ok": true
-    }
-   ],
-   "audio_before_begin": false,
-   "mute_label_before": "Music: after Begin",
-   "mute_box_welcome": {
-    "ok": true,
-    "box": [
-     841,
-     10,
-     169,
-     37
-    ],
-    "position": "fixed",
-    "on_top": true,
-    "label": "Music: after Begin"
-   },
-   "fonts": {
-    "cinzel": true,
-    "decorative": true,
-    "garamond": false
-   },
-   "welcome_overflow": false,
-   "audio_after_begin": {
-    "paused": false,
-    "loop": true,
-    "duration": 57.6065,
-    "error": null,
-    "label": "Music: on"
-   },
-   "home_button_before": {
-    "disabled": true,
-    "border": "dashed",
-    "cursor": "not-allowed",
-    "background": "rgb(236, 238, 241)"
-   },
-   "state_search": {
-    "AR": [
-     "Arizona (AZ)",
-     "Arkansas (AR)",
-     "Delaware (DE)",
-     "Maryland (MD)",
-     "North Carolina (NC)",
-     "South Carolina (SC)",
-     "Rhode Island (RI)",
-     "California (CA)",
-     "New Hampshire (NH)"
-    ],
-    "Arkansas": [
-     "Arkansas (AR)"
-    ]
-   },
-   "muted": {
-    "paused": true,
-    "stored": "1",
-    "label": "Music: off"
-   },
-   "still_muted_after_questions": {
-    "paused": true,
-    "label": "Music: off"
-   },
-   "unmuted": {
-    "paused": false,
-    "stored": "0",
-    "label": "Music: on"
-   },
-   "trade_off_questions": 10,
-   "results_overflow": false,
-   "overlap_page": {
-    "texts": 315,
-    "overlaps": [],
-    "n": 0
-   },
-   "map_frame": {
-    "buttons_inside": true,
-    "buttons_corner": true,
-    "title_visible": true,
-    "title_above_frame": true,
-    "title_gap_to_frame": 10,
-    "gap_card_to_title": 36,
-    "frame": [
-     942,
-     887
-    ],
-    "buttons": [
-     142,
-     41
-    ]
-   },
-   "scatter_labels": {
-    "texts": 29,
-    "overlaps": [],
-    "n": 0
-   },
-   "map_texts": {
-    "texts": 7,
-    "overlaps": [],
-    "n": 0
-   },
-   "mute_box_results": {
-    "ok": true,
-    "box": [
-     906,
-     10,
-     104,
-     37
-    ],
-    "position": "fixed",
-    "on_top": true,
-    "label": "Music: on"
-   },
-   "map_controls": {
-    "s0": 1008.7912087912088,
-    "afterWheel": 1008.7912087912088,
-    "zin": 2017.5824175824175,
-    "zout": 1008.7912087912088,
-    "reset": 1008.7912087912088,
-    "button_px": [
-     46,
-     22
-    ],
-    "visible": true,
-    "left_of_plot": 786,
-    "names": [
-     "Zoom in",
-     "Zoom out",
-     "Reset"
-    ]
-   },
-   "show_top_controls": 1,
-   "scatter_by_top": {
-    "25": {
-     "texts": 29,
-     "overlaps": [],
-     "n": 0,
-     "numbers": 10
-    },
-    "50": {
-     "texts": 29,
-     "overlaps": [],
-     "n": 0,
-     "numbers": 10
-    },
-    "10": {
-     "texts": 29,
-     "overlaps": [],
-     "n": 0,
-     "numbers": 10
-    }
-   },
-   "compare_overflow": false,
-   "compare_overlaps": {
-    "texts": 37,
-    "overlaps": [],
-    "n": 0
-   },
-   "score_axis_ticks": [
-    "0",
-    "20",
-    "40",
-    "60",
-    "80",
-    "100"
-   ],
-   "how_overflow": false,
-   "skip_plaque": "BALANCED"
-  },
-  "768": {
-   "questions": [
-    {
-     "label": "home",
-     "cards": 2,
-     "tallest": 90,
-     "ok": true
-    },
-    {
-     "label": "distance",
-     "cards": 3,
-     "tallest": 90,
-     "ok": true
-    },
-    {
-     "label": "place size",
-     "cards": 5,
-     "tallest": 144,
-     "ok": true
-    },
-    {
-     "label": "place size matters",
-     "cards": 2,
-     "tallest": 83,
-     "ok": true
-    },
-    {
-     "label": "trade-off 1",
-     "cards": 2,
-     "tallest": 144,
-     "ok": true
-    },
-    {
-     "label": "trade-off 2",
-     "cards": 2,
-     "tallest": 144,
-     "ok": true
-    },
-    {
-     "label": "trade-off 3",
-     "cards": 2,
-     "tallest": 144,
-     "ok": true
-    },
-    {
-     "label": "trade-off 4",
-     "cards": 2,
-     "tallest": 144,
-     "ok": true
-    },
-    {
-     "label": "trade-off 5",
-     "cards": 2,
-     "tallest": 144,
-     "ok": true
-    },
-    {
-     "label": "trade-off 6",
-     "cards": 2,
-     "tallest": 144,
-     "ok": true
-    },
-    {
-     "label": "trade-off 7",
-     "cards": 2,
-     "tallest": 144,
-     "ok": true
-    },
-    {
-     "label": "trade-off 8",
-     "cards": 2,
-     "tallest": 171,
-     "ok": true
-    },
-    {
-     "label": "trade-off 9",
-     "cards": 2,
-     "tallest": 144,
-     "ok": true
-    },
-    {
-     "label": "trade-off 10",
-     "cards": 2,
-     "tallest": 144,
-     "ok": true
-    }
-   ],
-   "audio_before_begin": false,
-   "mute_label_before": "Music: after Begin",
-   "mute_box_welcome": {
-    "ok": true,
-    "box": [
-     585,
-     10,
-     169,
-     37
-    ],
-    "position": "fixed",
-    "on_top": true,
-    "label": "Music: after Begin"
-   },
-   "fonts": {
-    "cinzel": true,
-    "decorative": true,
-    "garamond": false
-   },
-   "welcome_overflow": false,
-   "audio_after_begin": {
-    "paused": false,
-    "loop": true,
-    "duration": 57.6065,
-    "error": null,
-    "label": "Music: on"
-   },
-   "home_button_before": {
-    "disabled": true,
-    "border": "dashed",
-    "cursor": "not-allowed",
-    "background": "rgb(236, 238, 241)"
-   },
-   "state_search": {
-    "AR": [
-     "Arizona (AZ)",
-     "Arkansas (AR)",
-     "Delaware (DE)",
-     "Maryland (MD)",
-     "North Carolina (NC)",
-     "South Carolina (SC)",
-     "Rhode Island (RI)",
-     "California (CA)",
-     "New Hampshire (NH)"
-    ],
-    "Arkansas": [
-     "Arkansas (AR)"
-    ]
-   },
-   "muted": {
-    "paused": true,
-    "stored": "1",
-    "label": "Music: off"
-   },
-   "still_muted_after_questions": {
-    "paused": true,
-    "label": "Music: off"
-   },
-   "unmuted": {
-    "paused": false,
-    "stored": "0",
-    "label": "Music: on"
-   },
-   "trade_off_questions": 10,
-   "results_overflow": false,
-   "overlap_page": {
-    "texts": 311,
-    "overlaps": [],
-    "n": 0
-   },
-   "map_frame": {
-    "buttons_inside": true,
-    "buttons_corner": true,
-    "title_visible": true,
-    "title_above_frame": true,
-    "title_gap_to_frame": 10,
-    "gap_card_to_title": 36,
-    "frame": [
-     686,
-     887
-    ],
-    "buttons": [
-     142,
-     41
-    ]
-   },
-   "scatter_labels": {
-    "texts": 25,
-    "overlaps": [],
-    "n": 0
-   },
-   "map_texts": {
-    "texts": 7,
-    "overlaps": [],
-    "n": 0
-   },
-   "mute_box_results": {
-    "ok": true,
-    "box": [
-     650,
-     10,
-     104,
-     37
-    ],
-    "position": "fixed",
-    "on_top": true,
-    "label": "Music: on"
-   },
-   "map_controls": {
-    "s0": 727.4725274725274,
-    "afterWheel": 727.4725274725274,
-    "zin": 1454.9450549450548,
-    "zout": 727.4725274725274,
-    "reset": 727.4725274725274,
-    "button_px": [
-     46,
-     22
-    ],
-    "visible": true,
-    "left_of_plot": 530,
-    "names": [
-     "Zoom in",
-     "Zoom out",
-     "Reset"
-    ]
-   },
-   "show_top_controls": 1,
-   "scatter_by_top": {
-    "25": {
-     "texts": 25,
-     "overlaps": [],
-     "n": 0,
-     "numbers": 10
-    },
-    "50": {
-     "texts": 25,
-     "overlaps": [],
-     "n": 0,
-     "numbers": 10
-    },
-    "10": {
-     "texts": 25,
-     "overlaps": [],
-     "n": 0,
-     "numbers": 10
-    }
-   },
-   "compare_overflow": false,
-   "compare_overlaps": {
-    "texts": 37,
-    "overlaps": [],
-    "n": 0
-   },
-   "score_axis_ticks": [
-    "0",
-    "20",
-    "40",
-    "60",
-    "80",
-    "100"
-   ],
-   "how_overflow": false,
    "skip_plaque": "BALANCED"
   },
   "390": {
@@ -1078,12 +370,6 @@
      "cards": 2,
      "tallest": 117,
      "ok": true
-    },
-    {
-     "label": "trade-off 10",
-     "cards": 2,
-     "tallest": 117,
-     "ok": true
     }
    ],
    "audio_before_begin": false,
@@ -1149,7 +435,7 @@
     "stored": "0",
     "label": "Music: on"
    },
-   "trade_off_questions": 10,
+   "trade_off_questions": 9,
    "results_overflow": false,
    "overlap_page": {
     "texts": 305,
@@ -1193,6 +479,39 @@
     "position": "fixed",
     "on_top": true,
     "label": "Music: on"
+   },
+   "mute_clear": {
+    "positions": [
+     {
+      "at": 0,
+      "meets": false,
+      "on_top": true,
+      "gap": 6,
+      "page_ends_on_screen": true
+     },
+     {
+      "at": 0.35,
+      "meets": false,
+      "on_top": true,
+      "gap": 6,
+      "page_ends_on_screen": true
+     },
+     {
+      "at": 0.7,
+      "meets": false,
+      "on_top": true,
+      "gap": 6,
+      "page_ends_on_screen": true
+     },
+     {
+      "at": 1,
+      "meets": false,
+      "on_top": true,
+      "gap": 6,
+      "page_ends_on_screen": true
+     }
+    ],
+    "header_blocks": false
    },
    "map_controls": {
     "s0": 351.64835164835165,
@@ -1251,6 +570,6 @@
    "skip_plaque": "BALANCED"
   }
  },
- "map_median_warm_ms": 569.5,
+ "map_median_warm_ms": 572.5,
  "bad": []
 }

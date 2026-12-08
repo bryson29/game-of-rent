@@ -54,7 +54,10 @@ window.__overlaps = (sel) => {
     if (!([...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 0))) return false;
     const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1;
   });
-  const rects = els.map(e => e.getBoundingClientRect());
+  // what can be seen: the page scrolls inside stMain, which clips anything scrolled above or below it
+  const clip = document.querySelector('[data-testid=stMain]').getBoundingClientRect();
+  const rects = els.map(e => { const r = e.getBoundingClientRect(); if (!e.closest('[data-testid=stMain]')) return r;
+    return {left: r.left, right: r.right, top: Math.max(r.top, clip.top), bottom: Math.min(r.bottom, clip.bottom)}; });
   const out = [];
   for (let i = 0; i < els.length; i++) for (let j = i + 1; j < els.length; j++) {
     if (els[i].contains(els[j]) || els[j].contains(els[i])) continue;
@@ -73,6 +76,21 @@ window.__mapFrame = () => {
   return {buttons_inside: inside(mb), buttons_corner: (frame.right - mb.right) < 40 && (mb.top - frame.top) < 40,
           title_visible: h.width > 20 && h.left >= 0 && h.right <= innerWidth + 1, title_above_frame: h.bottom <= frame.top + 1, title_gap_to_frame: Math.round(frame.top - h.bottom),
           gap_card_to_title: Math.round(h.top - card.bottom), frame: [Math.round(frame.width), Math.round(frame.height)], buttons: [Math.round(mb.width), Math.round(mb.height)]};
+};
+window.__muteClear = async () => {
+  // the page scrolls inside stMain: if the button's box never meets stMain's box, it covers no content at any scroll position
+  const main = document.querySelector('[data-testid=stMain]'), b = document.getElementById('gor-mute');
+  const out = [];
+  for (const f of [0, 0.35, 0.7, 1]) {
+    main.scrollTo(0, f * (main.scrollHeight - main.clientHeight)); await __sleep(350);
+    const m = main.getBoundingClientRect(), r = b.getBoundingClientRect();
+    const meets = Math.min(r.right, m.right) > Math.max(r.left, m.left) && Math.min(r.bottom, m.bottom) > Math.max(r.top, m.top);
+    const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+    out.push({at: f, meets, on_top: top === b, gap: Math.round(m.top - r.bottom), page_ends_on_screen: Math.round(m.bottom) <= innerHeight + 1});
+  }
+  main.scrollTo(0, 0); await __sleep(200);
+  const hb = document.elementFromPoint(innerWidth / 2, main.getBoundingClientRect().top + 20);
+  return {positions: out, header_blocks: !!hb.closest('[data-testid=stHeader]')};
 };
 window.__pageOverflow = () => document.documentElement.scrollWidth > window.innerWidth + 1 || document.body.scrollWidth > window.innerWidth + 1;
 """
@@ -146,7 +164,7 @@ class Page:
             return
         if full:
             h = await self.js("document.querySelector('[data-testid=stMain]').scrollHeight")
-            await self.size(width, min(int(h) + 20, 9000))
+            await self.size(width, min(int(h) + 80, 9000))                      # 80: the strip above the page, and a little spare
             await asyncio.sleep(1.2)
         r = await self.tab.send_command("Page.captureScreenshot", params={"format": "png"})
         data = r["result"]["data"]
@@ -246,10 +264,15 @@ async def run_width(browser, width, bad):
     res["results_overflow"] = await page.js("__pageOverflow()")
     await page.js("document.querySelector('.st-key-chart_map').scrollIntoView(); __sleep(300)")
     res["overlap_page"] = await page.js("__overlaps()")
+    await page.shot("18_scrolled_under_the_music_button", width)
     res["map_frame"] = await page.js("__mapFrame()")
     res["scatter_labels"] = await page.js("(async()=>{document.querySelector('.st-key-chart_pay_rent').scrollIntoView(); await __sleep(600); return __overlaps('.st-key-chart_pay_rent text, .st-key-chart_pay_rent .gor-key *');})()")
     res["map_texts"] = await page.js("__overlaps('.st-key-chart_map text')")
     res["mute_box_results"] = await page.js("(()=>{const b=document.getElementById('gor-mute'); if(!b) return {ok:false, why:'no button'}; const r=b.getBoundingClientRect(), cs=getComputedStyle(b);   const top=document.elementFromPoint(r.x+r.width/2, r.y+r.height/2);   return {ok: cs.position==='fixed' && cs.visibility==='visible' && r.width>40 && r.height>16 && r.x>=0 && r.y>=0 && r.right<=innerWidth && r.bottom<=innerHeight && (top===b), box:[Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height)], position:cs.position, on_top:top===b, label:b.innerText};})()")
+    res["mute_clear"] = await page.js("__muteClear()")
+    mc_ = res["mute_clear"]
+    if mc_["header_blocks"] or any(p_["meets"] or not p_["on_top"] or not p_["page_ends_on_screen"] for p_ in mc_["positions"]):
+        bad.append(f"{width}px the music button meets the page, or the page is cut off: {mc_}")
     for k_ in ("mute_box_welcome", "mute_box_results"):
         if not res[k_]["ok"]:
             bad.append(f"{width}px the mute button is not fixed, fully on screen and on top ({k_}): {res[k_]}")
@@ -396,6 +419,10 @@ async def main():
     say("|---|---|---|")
     for w_, rr in J["widths"].items():
         say(f"| {w_} | {rr['mute_box_welcome']['box']}, {rr['mute_box_welcome']['position']}, on top: {rr['mute_box_welcome']['on_top']} | {rr['mute_box_results']['box']}, {rr['mute_box_results']['position']}, on top: {rr['mute_box_results']['on_top']} |")
+    say("\n| Width (px) | Music button meets the scrolling page (top, 35%, 70%, bottom) | Space between the button and the page (px) |")
+    say("|---|---|---|")
+    for w_, rr in J["widths"].items():
+        say(f"| {w_} | {[p_['meets'] for p_ in rr['mute_clear']['positions']]} | {rr['mute_clear']['positions'][0]['gap']} |")
     say("\nThe box is [x, y, width, height] in pixels. The button is `position: fixed` in the app's own page, so it stays in the top right corner while the page scrolls.\n")
     say("## Music (1,440 px wide)\n")
     say(f"- Before Begin: audio element present = {r['audio_before_begin']}; button reads '{r['mute_label_before']}'.")

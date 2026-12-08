@@ -65,8 +65,10 @@ def build() -> str:
     score_fp = 100 * worse / (worse + better)
     assert abs(score_fp - float(b["finance_pay_score"])) < 1e-9
     ex_rows = "\n".join(
-        f"| {F.FACTORS[k].label} | {F.format_value(k, b[f'{k}_value'])} | {b[f'{k}_score']:.2f} | 1 | {b[f'{k}_contribution']:.2f} |" for k in F.DATA_KEYS)
+        f"| {F.FACTORS[k].label} | {F.format_value(k, b[f'{k}_value'])} | {b[f'{k}_score']:.2f} | 5 | {b[f'{k}_contribution']:.2f} |" for k in F.DATA_KEYS)
     ssum = sum(float(b[f"{k}_score"]) for k in F.DATA_KEYS)
+    at5 = fs.rank_counties(fs.Weights({k: 5 for k in F.DATA_KEYS})).table.set_index("GEOID").loc["05007"]      # the weights the table shows
+    assert abs(at5["fit_score"] - b["fit_score"]) < 1e-9 and int(at5["rank"]) == int(b["rank"])
 
     # default sliders example
     default = fs.Weights({k: 5 for k in F.DATA_KEYS})
@@ -80,6 +82,9 @@ def build() -> str:
     n_rent = cnt("rent_burden_pct")
     drop_rent = fs.rank_counties(fs.Weights({k: 1 for k in F.DATA_KEYS if k != "rent_burden"})).summary["counties_ranked"]
     n_pr = int((df.USPS == "PR").sum())
+    pr = df[df.USPS == "PR"]
+    n_pr_band = int(pr["place_band"].notna().sum())
+    assert pr["growth_per_1000"].isna().all() and pr["finance_jobs_per_10k"].isna().all()      # what the Puerto Rico caveat says
     n_ct = int((df.USPS == "CT").sum())
 
     bands = df["place_band"].value_counts()
@@ -243,7 +248,7 @@ Pick any two counties on the "Compare two counties" tab. The tab shows, from top
 - **The factors cover different years (2022 to 2026):** income 2022, unemployment 2023, businesses 2023, population and movers 2024, finance salary 2025, rent September 2026, disasters 2015 to October 2026.
 - **Disaster risk counts only declarations that name the county.** Statewide declarations are not counted. FEMA records use the county codes in force when each disaster was declared, so {f0(n_dis_blank)} counties whose codes changed (Connecticut's {n_ct} planning regions, and the Alaska census areas Chugach and Copper River) have no disaster count and are left out when disaster risk is used. Oglala Lakota County, South Dakota, was renamed from Shannon County in 2015, so it uses the disasters FEMA lists for Shannon County.
 - **Unemployment is where people live, not where jobs are.**
-- **Puerto Rico** has no population or movers estimate in this table, so its {n_pr} municipios are left out whenever growth, finance firms or place size are used (the map's gray).
+- **Puerto Rico** has no population or movers estimate in this table, so its {n_pr} municipios are left out whenever growth or finance firms are used (and {n_pr - n_pr_band} of them when place size is used, since only {n_pr_band} have a size band).
 - **Place size is by area, not by county.** A county's band comes from the total population of its whole metro or micro area (one micropolitan area, {micro_big[0]}, has 250,000 or more people and so is band 2). Counties outside any area are "countryside", including some with a town of a few thousand people. The areas are the Census Bureau's July 2023 delineations and the population is 2024.
 - **Distance to home is a straight line** between the middle points of two counties, not a driving distance.
 - **Many counties tie on some factors.** Disaster risk is a small whole number, so {tie_n} of the {f0(n)} ranked counties tie for the fewest ({tie_v} {'declaration' if tie_v == '1' else 'declarations'}); each scores 100, because a county that nobody beats scores 100. Tied counties always get the same score on that factor.

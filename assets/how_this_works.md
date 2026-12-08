@@ -101,12 +101,12 @@ Conventions the code follows:
 
 | Factor | Benton County's value | Score (0 to 100) | Weight | Contribution (points) |
 |---|---|---|---|---|
-| Rent burden | 22.3% | 76.95 | 1 | 12.83 |
-| Finance firms | 12.6 | 55.12 | 1 | 9.19 |
-| Finance salary | $96,387 | 71.32 | 1 | 11.89 |
-| Job market | 2.4% | 92.01 | 1 | 15.34 |
-| Disaster risk | 8 | 35.49 | 1 | 5.92 |
-| Growth | +17.8 | 91.36 | 1 | 15.23 |
+| Rent burden | 22.3% | 76.95 | 5 | 12.83 |
+| Finance firms | 12.6 | 55.12 | 5 | 9.19 |
+| Finance salary | $96,387 | 71.32 | 5 | 11.89 |
+| Job market | 2.4% | 92.01 | 5 | 15.34 |
+| Disaster risk | 8 | 35.49 | 5 | 5.92 |
+| Growth | +17.8 | 91.36 | 5 | 15.23 |
 
 With equal weights the fit score is the average of the six scores: (76.95 + 55.12 + 71.32 + 92.01 + 35.49 + 91.36) / 6 = 70.38. (The table is rounded to two decimals for display; the computation uses the unrounded numbers.) That is rank **87** of 1,320 ranked counties.
 
@@ -158,7 +158,7 @@ Pick any two counties on the "Compare two counties" tab. The tab shows, from top
 - **The factors cover different years (2022 to 2026):** income 2022, unemployment 2023, businesses 2023, population and movers 2024, finance salary 2025, rent September 2026, disasters 2015 to October 2026.
 - **Disaster risk counts only declarations that name the county.** Statewide declarations are not counted. FEMA records use the county codes in force when each disaster was declared, so 11 counties whose codes changed (Connecticut's 9 planning regions, and the Alaska census areas Chugach and Copper River) have no disaster count and are left out when disaster risk is used. Oglala Lakota County, South Dakota, was renamed from Shannon County in 2015, so it uses the disasters FEMA lists for Shannon County.
 - **Unemployment is where people live, not where jobs are.**
-- **Puerto Rico** has no population or movers estimate in this table, so its 78 municipios are left out whenever growth, finance firms or place size are used (the map's gray).
+- **Puerto Rico** has no population or movers estimate in this table, so its 78 municipios are left out whenever growth or finance firms are used (and 71 of them when place size is used, since only 7 have a size band).
 - **Place size is by area, not by county.** A county's band comes from the total population of its whole metro or micro area (one micropolitan area, Seaford, DE, has 250,000 or more people and so is band 2). Counties outside any area are "countryside", including some with a town of a few thousand people. The areas are the Census Bureau's July 2023 delineations and the population is 2024.
 - **Distance to home is a straight line** between the middle points of two counties, not a driving distance.
 - **Many counties tie on some factors.** Disaster risk is a small whole number, so 137 of the 1,320 ranked counties tie for the fewest (2 declarations); each scores 100, because a county that nobody beats scores 100. Tied counties always get the same score on that factor.

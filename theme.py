@@ -100,7 +100,10 @@ html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMarkdown
     url("{night_brick}"),
     linear-gradient(180deg, {SKY_TOP} 0%, #101B38 30%, #1B2A4B 65%, #2A3A5A 100%) fixed;
   background-color: {SKY_TOP}; }}
-[data-testid="stHeader"] {{ background: transparent; }}
+[data-testid="stHeader"] {{ background: transparent; height: 0; min-height: 0; pointer-events: none; }}
+/* a thin strip of night sky at the top is kept for the music button: the page scrolls below it, so the button never covers any content */
+[data-testid="stAppViewContainer"] {{ top: 52px !important; height: calc(100% - 52px) !important; }}
+[data-testid="stAppViewContainer"] > div, [data-testid="stMain"] {{ height: 100% !important; max-height: 100% !important; }}
 [data-testid="stToolbar"], [data-testid="stDecoration"] {{ visibility: hidden; height: 0; }}
 /* the content sits on a panel of light stone with a dark stone frame */
 .block-container {{ max-width: 1240px; padding: 1.1rem 1.1rem 1.4rem; margin: 1.2rem auto 2rem;
@@ -260,6 +263,7 @@ table.gor-table tr:nth-child(even) td {{ background: rgba(203,211,223,.45); }}
   .gor-top1 .name {{ font-size: 1.45rem; }}
   .gor-arms .plaque .name {{ font-size: 1.6rem; }}
   #gor-mute {{ top: 6px; right: 6px; font-size: .72rem; padding: .25rem .6rem; }}
+  [data-testid="stAppViewContainer"] {{ top: 42px !important; height: calc(100% - 42px) !important; }}
 }}
 """
 

@@ -1149,6 +1149,44 @@ check("finding 11: the README says six priorities, ranks every county that has a
       "| Finance firms |" in readme and (C / "CLAUDE.md").read_text(encoding="utf-8").splitlines()[0] == "# Capstone: The Game of Rent, where should a finance graduate live?")
 say()
 
+# =========================================================================== 16. the final audit (handoff 10)
+say("## 16. The final audit fixes (handoff 10)")
+f10 = click(new_app(), "skip")
+f10.radio(key="top_n_box").set_value(50)
+f10 = f10.run()
+f10.multiselect(key="filter_states_box").set_value(["AR"])
+f10 = f10.run()
+before_ids = table_geoids(f10)
+f10 = click(click(f10, "start_over"), "skip")
+nat = fs.rank_counties(fs.Weights({k: 5 for k in F.DATA_KEYS})).table.iloc[0]
+card1 = [m.value for m in f10.markdown if 'class="gor-top gor-top1"' in m.value][0]
+check("fix 1: Show top 50 and Arkansas, then Start over and Skip: the #1 card is the national #1, no filter is on, and the boxes match",
+      all(GEOID.startswith("05") for GEOID in before_ids) and f"{nat['county']}, {nat['state']}" in card1 and "Rank 1<" in card1 and
+      f10.session_state["filter_states"] == [] and f10.session_state["top_n"] == 10 and f10.session_state["within_miles"] == AC.NO_LIMIT_MILES and
+      f10.multiselect(key="filter_states_box").value == [] and f10.radio(key="top_n_box").value == 10 and len(html_table(f10)[1]) == 10 and
+      not any("the filter only hides" in i.value for i in f10.info), f"#1 {nat['county']}, {nat['state']}")
+f11 = results_app(home=BENTON, top_n=25, top_n_box=25, filter_states=["AR"], filter_states_box=["AR"], within_miles=100, within_miles_box=100)
+f11 = click(click(click(f11, "start_over"), "begin"), "home_none")
+f11 = click(f11, "place_0")
+while f11.session_state["screen"] == "questions":
+    f11 = click(f11, [b_.key for b_ in f11.button if b_.key and b_.key.startswith("trade_")][0])
+check("fix 1: after taking the quiz again the results have no filter on (state, distance) and show the top 10",
+      f11.session_state["filter_states"] == [] and f11.session_state["top_n"] == 10 and f11.session_state["within_miles"] == AC.NO_LIMIT_MILES and len(html_table(f11)[1]) == 10)
+how10 = (C / "assets" / "how_this_works.md").read_text(encoding="utf-8")
+pr10 = counties[counties.USPS == "PR"]
+check("fix 2: the Puerto Rico caveat matches the data (78 left out for growth or finance firms; 71 for place size, 7 have a band)",
+      f"its {len(pr10)} municipios are left out whenever growth or finance firms are used (and {int(pr10.place_band.isna().sum())} of them when place size is used, since only {int(pr10.place_band.notna().sum())} have a size band)." in how10)
+ex10 = how10[how10.index("**Worked example"):how10.index("## 6.")]
+check("fix 3: the worked example shows weight 5 for each of the six factors, still 70.38 and rank 87",
+      len(re.findall(r"\| [\d.]+ \| 5 \| [\d.]+ \|", ex10)) == 6 and "= 70.38" in ex10 and "rank **87**" in ex10)
+say()
+
+css10 = theme.css()
+check("fix 4: a strip at the top is kept for the music button (the page starts 52 px down, 42 px on a phone), and the empty header takes no space and no clicks",
+      'top: 52px !important; height: calc(100% - 52px) !important;' in css10 and 'top: 42px !important; height: calc(100% - 42px) !important;' in css10 and
+      re.search(r'\[data-testid="stHeader"\] \{[^}]*height: 0;[^}]*pointer-events: none', css10) is not None)
+say()
+
 failed = [n for n, ok in results if not ok]
 say(f"## Summary\n{len(results) - len(failed)} of {len(results)} checks passed." + (f" FAILED: {failed}" if failed else ""))
 J["passed"], J["total"] = len(results) - len(failed), len(results)
