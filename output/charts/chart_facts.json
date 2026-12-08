@@ -76,6 +76,7 @@
     "Boone County, IN"
    ]
   ],
+  "numbered": 10,
   "top_drawn": 10,
   "home_in_top": false,
   "home_drawn": false,
@@ -97,20 +98,39 @@
  "chart3_compare_benton_pulaski": {
   "title": "Chart 3: who wins on each factor",
   "marks": 12,
-  "smallest": 23.132609410990458,
-  "largest": 92.74578428253261,
-  "x_axis": "starts at 0, ends at 100 (score among US counties with data, 100 is best)",
+  "smallest": 18.347232752084913,
+  "largest": 96.73995451099317,
+  "x_axis": "starts at 0, ends at 100 (score, 100 is best)",
   "y_axis": "6 factors",
+  "groups": [
+   {
+    "county": "Benton County",
+    "ranked": true
+   },
+   {
+    "county": "Pulaski County",
+    "ranked": true
+   }
+  ],
+  "n_ranked": 1320,
+  "factors": [
+   "rent_burden",
+   "finance_jobs",
+   "finance_pay",
+   "unemployment",
+   "disaster_risk",
+   "growth"
+  ],
   "n_by_factor": {
    "Rent burden": 1358,
-   "Finance jobs": 3022,
+   "Finance firms": 3022,
    "Finance salary": 2541,
    "Job market": 3212,
    "Disaster risk": 3211,
    "Growth": 3144
   },
   "height_px": 600,
-  "caption": "Same 0-to-100 score the fit score uses, computed among every county with a value for that factor (100 is best). Counties with a value: Rent burden 1,358; Finance jobs 3,022; Finance salary 2,541; Job market 3,212; Disaster risk 3,211; Growth 3,144. Data table built 2026-11-24.",
+  "caption": "Each bar is a county's 0-to-100 score on one factor among the 1,320 ranked counties (100 is best), the same scores the fit score uses. Sources and dates: How this works page. Data table built 2026-11-24.",
   "data_file": "output/charts/chart3_compare_benton_pulaski.csv",
   "picture": "output/charts/chart3_compare_benton_pulaski.png"
  },
@@ -151,7 +171,21 @@
   "home_drawn": false,
   "not_in_map_file": 0,
   "height_px": 800,
-  "caption": "Fit score of every ranked county (1,320); the top 25 are outlined in blue, the star is #1, gray counties are not ranked (no data for a factor you chose). Boundaries: Census Bureau 2025. Data table built 2026-11-24.",
+  "legend": [
+   [
+    "gray",
+    "not ranked (no data for a factor you chose)"
+   ],
+   [
+    "top",
+    "Top 25 counties (strong outline)"
+   ],
+   [
+    "star",
+    "#1 Lincoln County, SD"
+   ]
+  ],
+  "caption": "Fit score of every ranked county (1,320); the top 25 are crimson with a bold outline, the star is #1, gray counties are not ranked (no data for a factor you chose). Boundaries: Census Bureau 2025. Data table built 2026-11-24.",
   "data_file": "output/charts/chart5_map_default.csv",
   "picture": "output/charts/chart5_map_default.png"
  }

@@ -1,6 +1,6 @@
 # The Game of Rent: Where should a finance graduate live?
 
-A website that helps a finance graduate choose where in the United States to live. The visitor answers a few questions (home county, how much distance and city size matter, and which of seven priorities matter most), and the site ranks all 1,320 counties that have data for every factor chosen with a fit score from 0 to 100. Every number on the site is computed from the data files in this repository; the weights shown on the page are exactly the weights used in the score.
+A website that helps a finance graduate choose where in the United States to live. The visitor answers a few questions (home county, how much distance and city size matter, and which of six priorities matter most), and the site ranks every county that has a value for each factor you use (1,320 counties with all six data factors) with a fit score from 0 to 100. Every number on the site is computed from the data files in this repository; the weights shown on the page are exactly the weights used in the score.
 
 **Live site:** https://game-of-rent-ijbjnb2dnozmsyzto3bezk.streamlit.app
 
@@ -38,7 +38,7 @@ The raw downloads (`data_raw/`) and working notes are not in the repository; eve
 | Factor | Source and date |
 |---|---|
 | Rent burden | Zillow Observed Rent Index, September 2026; USDA ERS median household income, 2022 |
-| Finance jobs | Census County Business Patterns, 2023; Census population estimates, 2024 |
+| Finance firms | Census County Business Patterns, 2023; Census population estimates, 2024 |
 | Finance salary | BLS Quarterly Census of Employment and Wages, 2025 annual averages |
 | Job market (unemployment) | USDA ERS, 2023 |
 | Disaster risk | FEMA OpenFEMA, pulled 2026-11-03 |

@@ -105,6 +105,22 @@ class Page:
             await self.tab.send_command("Input.dispatchMouseEvent", params={"type": typ, "x": x, "y": y, "button": "left", "clickCount": 1})
         await asyncio.sleep(0.45)
 
+    async def options_for(self, label, text):
+        """Type into a select box, read the options it offers, then close it again without choosing."""
+        box = await self.js(f"(async()=>{{const w=[...document.querySelectorAll('[data-testid=stSelectbox]')].find(e=>e.innerText.includes({json.dumps(label)})); const i=w.querySelector('input'); i.scrollIntoView({{block:'center'}}); await __sleep(150); const r=i.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2];}})()")
+        x, y = box
+        for typ in ("mousePressed", "mouseReleased"):
+            await self.tab.send_command("Input.dispatchMouseEvent", params={"type": typ, "x": x, "y": y, "button": "left", "clickCount": 1})
+        await self.tab.send_command("Input.insertText", params={"text": text})
+        await asyncio.sleep(0.8)
+        found = await self.js("[...document.querySelectorAll('[role=option]')].map(o=>o.innerText.trim())")
+        for typ in ("keyDown", "keyUp"):
+            await self.tab.send_command("Input.dispatchKeyEvent", params={"type": typ, "key": "Escape", "code": "Escape", "windowsVirtualKeyCode": 27})
+        await asyncio.sleep(0.6)
+        await self.js("document.activeElement && document.activeElement.blur()")
+        await asyncio.sleep(0.4)
+        return found
+
     async def type_into(self, label, text):
         box = await self.js(f"(async()=>{{const w=[...document.querySelectorAll('[data-testid=stSelectbox]')].find(e=>e.innerText.includes({json.dumps(label)})); const i=w.querySelector('input'); i.scrollIntoView({{block:'center'}}); await __sleep(150); const r=i.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2];}})()")
         x, y = box
@@ -178,7 +194,16 @@ async def run_width(browser, width, bad):
     # question 1: home
     res["questions"].append(await measure(page, width, "home", bad))
     await page.shot("02_home", width)
-    await page.type_into("Home state", "AR")
+    res["home_button_before"] = await page.js("(()=>{const b=__btn(t=>t==='This is my home county'); const cs=getComputedStyle(b); return {disabled:b.disabled, border:cs.borderTopStyle, cursor:cs.cursor, background:cs.backgroundColor};})()")
+    res["state_search"] = {}
+    for typed in ("AR", "Arkansas"):
+        res["state_search"][typed] = await page.options_for("Home state", typed)
+        if "Arkansas (AR)" not in res["state_search"][typed]:
+            bad.append(f"{width}px typing {typed!r} does not find Arkansas (AR): {res['state_search'][typed][:6]}")
+    hb = res["home_button_before"]
+    if not (hb["disabled"] and hb["border"] == "dashed" and hb["cursor"] == "not-allowed"):
+        bad.append(f"{width}px the home button does not look disabled before a county is picked: {hb}")
+    await page.type_into("Home state", "Arkansas")
     await page.type_into("Home county", "Benton")
     await page.click("t=>t==='This is my home county'")
     await page.js("__wait(()=>[...document.querySelectorAll('h2')].some(h=>h.innerText.includes('close to home')))")
@@ -256,6 +281,20 @@ async def run_width(browser, width, bad):
     await page.shot_el("14_map_with_buttons", width, ".st-key-chart_map")
     await page.shot_el("15_scatter", width, ".st-key-chart_pay_rent")
     await page.shot("08_results_ranking_full", width, full=True)
+    res["show_top_controls"] = await page.js("[...document.querySelectorAll('[data-testid=stRadio]')].filter(e=>e.innerText.includes('Show top')).length")
+    if res["show_top_controls"] != 1:
+        bad.append(f"{width}px there are {res['show_top_controls']} 'Show top' controls")
+    res["scatter_by_top"] = {}
+    for n_top in (25, 50, 10):
+        await page.js("[...document.querySelectorAll('.st-key-filters [data-testid=stRadio] label')].find(l=>l.innerText.trim()==='%d').click()" % n_top)
+        await page.js("__wait(()=>[...document.querySelectorAll('h3')].some(h=>h.innerText.includes('top %d counties')))" % n_top)
+        await asyncio.sleep(2.0)
+        got = await page.js("(async()=>{document.querySelector('.st-key-chart_pay_rent').scrollIntoView(); await __sleep(700); const o=__overlaps('.st-key-chart_pay_rent text'); o.numbers=[...document.querySelectorAll('.st-key-chart_pay_rent .scatterlayer text')].filter(e=>/^\\d+$/.test(e.textContent.trim())).length; return o;})()")
+        res["scatter_by_top"][n_top] = got
+        if got["n"] or got["numbers"] > 10 or got["numbers"] < 1:
+            bad.append(f"{width}px pay against rent, top {n_top}: {got['n']} overlaps, {got['numbers']} numbers {got['overlaps'][:4]}")
+        if n_top == 50:
+            await page.shot_el("16_scatter_top50", width, ".st-key-chart_pay_rent")
     # open the weights panel, the compare tab and the how-this-works tab
     await page.js("[...document.querySelectorAll('[data-testid=stExpander] summary')][0].click()")
     await asyncio.sleep(0.8)
@@ -265,6 +304,12 @@ async def run_width(browser, width, bad):
     await page.js("[...document.querySelectorAll('[role=tab]')].find(t=>t.innerText==='Compare two counties').click()")
     await asyncio.sleep(3.0)
     res["compare_overflow"] = await page.js("__pageOverflow()")
+    res["compare_overlaps"] = await page.js("__overlaps('.st-key-chart_scores text, .st-key-chart_rent text')")
+    if res["compare_overlaps"]["n"]:
+        bad.append(f"{width}px compare-tab chart text overlaps: {res['compare_overlaps']['overlaps'][:4]}")
+    res["score_axis_ticks"] = await page.js("[...document.querySelectorAll('.st-key-chart_scores .xtick text')].map(e=>e.textContent.trim())")
+    if "100" not in res["score_axis_ticks"]:
+        bad.append(f"{width}px the score chart's axis does not show 100: {res['score_axis_ticks']}")
     await page.shot("10_compare_full", width, full=True)
     await page.js("[...document.querySelectorAll('[role=tab]')].find(t=>t.innerText==='How this works').click()")
     await asyncio.sleep(2.0)
@@ -291,6 +336,13 @@ async def run_width(browser, width, bad):
             times.append(ms if ok else None)
             await asyncio.sleep(1.0)
         res["map_ms"] = times
+    # skip: the neutral coat of arms
+    await page.js("__btn(t=>t==='Start over')?.click()")
+    await page.click("t=>t.startsWith('Skip the questions')")
+    await page.js("__wait(()=>document.querySelector('.gor-arms .plaque .name'))")
+    await asyncio.sleep(1.5)
+    res["skip_plaque"] = await page.js("document.querySelector('.gor-arms .plaque .name').innerText")
+    await page.shot("17_skip_results", width)
     await tab.close()
     return res
 
@@ -324,6 +376,14 @@ async def main():
     for w_, r_ in J["widths"].items():
         mf_ = r_["map_frame"]
         say(f"| {w_} | {r_['overlap_page']['texts']} | {r_['overlap_page']['n']} | {r_['map_texts']['n']} | {r_['scatter_labels']['n']} | {mf_['buttons_inside'] and mf_['buttons_corner']} | {mf_['title_visible'] and mf_['title_above_frame']} | {mf_['gap_card_to_title']} |")
+    say()
+    say("## Handoff 09 checks\n")
+    say("| Width (px) | Typing AR / Arkansas finds Arkansas (AR) | Home button disabled look | Show top controls | Rank numbers and overlaps at top 10, 25, 50 | Compare chart text overlaps | Plaque after Skip |")
+    say("|---|---|---|---|---|---|---|")
+    for w_, r_ in J["widths"].items():
+        sc_ = ", ".join(f"{n_}: {v['numbers']} numbers, {v['n']} overlaps" for n_, v in sorted(r_["scatter_by_top"].items()))
+        say(f"| {w_} | {all('Arkansas (AR)' in v for v in r_['state_search'].values())} | {r_['home_button_before']['border']}, {r_['home_button_before']['cursor']} | "
+            f"{r_['show_top_controls']} | {sc_} | {r_['compare_overlaps']['n']} | {r_['skip_plaque']} |")
     say()
     say("## Fonts (loaded by the browser from Google Fonts)\n")
     say(f"Cinzel {r['fonts']['cinzel']}, Cinzel Decorative {r['fonts']['decorative']}, EB Garamond {r['fonts']['garamond']}.\n")

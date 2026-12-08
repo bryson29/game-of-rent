@@ -1,13 +1,13 @@
-county,factor,value_shown,score_among_us_counties,n_counties_with_value
-Benton County,Rent burden,22.3%,77.00810611643331,1358
-Benton County,Finance jobs,12.6,53.0950016550811,3022
-Benton County,Finance salary,"$96,387",83.536825521859,2541
-Benton County,Job market,2.4%,89.51382268827454,3212
-Benton County,Disaster risk,8,36.9550637156271,3211
-Benton County,Growth,+17.8,92.74578428253261,3144
-Pulaski County,Rent burden,24.9%,59.616801768607225,1358
-Pulaski County,Finance jobs,23.0,91.45978152929493,3022
-Pulaski County,Finance salary,"$102,310",86.53543307086615,2541
-Pulaski County,Job market,3.2%,60.29126213592233,3212
-Pulaski County,Disaster risk,10,23.132609410990458,3211
-Pulaski County,Growth,-3.5,24.498886414253896,3144
+county,factor,value_shown,score,scored_among,n_counties
+Benton County,Rent burden,22.3%,76.95223654283548,ranked counties,1320
+Benton County,Finance firms,12.6,55.11751326762699,ranked counties,1320
+Benton County,Finance salary,"$96,387",71.32018209408194,ranked counties,1320
+Benton County,Job market,2.4%,92.01228878648233,ranked counties,1320
+Benton County,Disaster risk,8,35.49180327868852,ranked counties,1320
+Benton County,Growth,+17.8,91.3570887035633,ranked counties,1320
+Pulaski County,Rent burden,24.9%,59.514783927217586,ranked counties,1320
+Pulaski County,Finance firms,23.0,96.73995451099317,ranked counties,1320
+Pulaski County,Finance salary,"$102,310",76.34571645185747,ranked counties,1320
+Pulaski County,Job market,3.2%,57.765451664025356,ranked counties,1320
+Pulaski County,Disaster risk,10,21.94732641660016,ranked counties,1320
+Pulaski County,Growth,-3.5,18.347232752084913,ranked counties,1320

@@ -93,7 +93,7 @@ def specs(at):
 
 
 def by_title(at, start):
-    return [s for s in specs(at) if s["layout"].get("title", {}).get("text", "").startswith(start)][0]
+    return [s for s in specs(at) if ((s["layout"].get("meta") or {}).get("title") or s["layout"].get("title", {}).get("text", "")).startswith(start)][0]
 
 
 def table_with(at, col):
@@ -328,15 +328,15 @@ at = FLOW
 seq = []
 for el in walk(at.main):
     t = type(el).__name__
-    if t == "Header" and el.value in ("Your top three", "The ranking"):
+    if t == "Header" and el.value in ("Your top three", "The ranking", "Pay against rent"):
         seq.append(el.value)
     elif t == "UnknownElement" and getattr(el, "type", "") == "plotly_chart":
         sp_ = json.loads(el.proto.spec)
-        seq.append("plotly:" + (sp_["layout"].get("title", {}).get("text", "") or (map_title(sp_) if any(t.get("type") == "choropleth" for t in sp_["data"]) else "")) or "plotly:why")
+        seq.append("plotly:" + (sp_["layout"].get("meta") or {}).get("title", ""))
     elif t == "Markdown" and "### Why each county made your top" in el.value:
         seq.append("why-heading")
 order_ok = [s for s in seq if s != "plotly:"]
-want = ["Your top three", "plotly:Where your top 10 counties are", "The ranking", "why-heading", "plotly:Pay against rent"]
+want = ["Your top three", "plotly:Where your top 10 counties are", "The ranking", "why-heading", "Pay against rent", "plotly:Pay against rent"]
 cleaned = [s for s in order_ok if s in want]
 check("the order is: top three, map, ranking table, 'Why each county made your top 10' chart, 'Pay against rent' chart", cleaned == want, " > ".join(order_ok))
 tops = [m.value for m in at.markdown if 'class="gor-top' in m.value]
@@ -368,18 +368,19 @@ check("the map: no zoom by scroll wheel or dragging (scrollZoom off, dragmode of
       cfg_m.get("scrollZoom") is False and cfg_m.get("displayModeBar") is True and cfg_m.get("modeBarButtons") == [["zoomInGeo", "zoomOutGeo", "resetGeo"]] and map_spec(at)["layout"].get("dragmode") is False and
       "doubleClick" in cfg_m and cfg_m["doubleClick"] is False and re.search(r"\.st-key-chart_map \.modebar-btn \{ ?font-size: 30px", theme.css().replace("{{", "{")) is not None)
 for n in (10, 25, 50):
-    at.radio(key="top_n_map").set_value(n)
+    at.radio(key="top_n_box").set_value(n)
     at = at.run()
     ids_t = table_geoids(at)
     ids_m, name_m, m = map_top(at)
     check(f"Show top {n}: the table and the map show the same {n} counties",
           len(ids_t) == n and set(ids_t) == set(ids_m) and ids_t == list(exp.table.head(n)["GEOID"]) and name_m.startswith(f"Top {n} counties"),
           f"map trace '{name_m}'; chart title '{map_title(m)}'")
-at.radio(key="top_n_rank").set_value(25)
+at.radio(key="top_n_box").set_value(25)
 at = at.run()
-check("the choice is shared: changing it above the table changes the map and the radio above the map too",
-      len(html_table(at)[1]) == 25 and at.session_state["top_n"] == 25 and at.radio(key="top_n_map").value == 25 and
-      map_title(map_spec(at)) == "Where your top 25 counties are" and "### Where your top 25 counties are" in "\n".join(m_.value for m_ in at.markdown))
+check("there is one 'Show top' control (in the Filters panel), and the table, the map and the 'why' chart all follow it",
+      [r_.label for r_ in at.radio] == ["Show top"] and len(html_table(at)[1]) == 25 and at.session_state["top_n"] == 25 and
+      map_title(map_spec(at)) == "Where your top 25 counties are" and "### Where your top 25 counties are" in "\n".join(m_.value for m_ in at.markdown) and
+      "### Why each county made your top 25" in "\n".join(m_.value for m_ in at.markdown))
 ids_m, name_m, m = map_top(at)
 home_tr = [t for t in m["data"] if t.get("name") == "Home"]
 star = [t for t in m["data"] if t.get("name", "").startswith("#1 ")]
@@ -516,7 +517,7 @@ say()
 say("## 8. Filters hide counties; scores and ranks stay national")
 at = results_app(home=BENTON, weights={"home_distance": 3})
 full = fs.rank_counties(fs.Weights(at.session_state["weights"]), home_geoid=BENTON).table
-at.multiselect(key="filter_states_map").set_value(["AR"])
+at.multiselect(key="filter_states_box").set_value(["AR"])
 at = at.run()
 h_ar, t_ar = html_table(at)
 exp_ar = full[full["state"] == "AR"]
@@ -533,7 +534,7 @@ rank_ids = set(decode([t for t in m["data"] if t.get("name") == "Ranked counties
 check("the map follows the filter: its top counties are the table's, and only Arkansas counties are drawn (others hidden, not gray)",
       set(ids_m) == set(table_geoids(at)) and all(g.startswith("05") for g in gray_ids | rank_ids) and len(rank_ids) == len(exp_ar),
       f"{len(rank_ids)} ranked and {len(gray_ids)} gray Arkansas counties drawn")
-at.slider(key="within_miles_map").set_value(100)
+at.slider(key="within_miles_box").set_value(100)
 at = at.run()
 t_n = html_table(at)[1]
 d = fs.distance_miles(BENTON, counties)
@@ -541,7 +542,7 @@ exp_n = full[(full["state"] == "AR") & (d.reindex(full["GEOID"]).to_numpy() <= 1
 check("'within 100 miles of home' (with Arkansas): only those counties, with national ranks and unchanged fit scores",
       [r[1] for r in t_n] == list(exp_n.head(10)["county"]) and [int(r[0]) for r in t_n] == list(exp_n.head(10)["rank"]), f"{len(exp_n)} counties")
 at2 = results_app()
-check("without a home county there is no miles slider", len([s for s in at2.slider if s.key == "within_miles_map"]) == 0)
+check("without a home county there is no miles slider", len([s for s in at2.slider if s.key == "within_miles_box"]) == 0)
 say()
 
 # =========================================================================== 9. other behaviors
@@ -551,11 +552,11 @@ sbs = table_with(at, "Better on this factor")
 pay = sbs[sbs["Factor (unit)"].str.startswith("Finance salary")].iloc[0]
 check("the compare tab shows Benton County's finance salary as $96,387", pay["Benton County"] == "$96,387")
 check("the compare tab defaults to Benton County, AR and Pulaski County, AR", [s.value for s in at.selectbox if s.key in ("cmp_a_box", "cmp_b_box")] == ["Benton County, AR", "Pulaski County, AR"])
-check("only the compare tab is drawn: its two charts (who wins, rent over time) and no ranking-tab chart", [s["layout"]["title"]["text"] for s in specs(at)] == ["Who wins on each factor", "Rent over time"])
+check("only the compare tab is drawn: its two charts (who wins, rent over time) and no ranking-tab chart", [s["layout"]["meta"]["title"] for s in specs(at)] == ["Who wins on each factor", "Rent over time"])
 check("the compare tab heading has the crossed swords",
       any('class="gor-heading"' in m.value and "crossed swords" in m.value and "Compare two counties" in m.value and theme.emblem_uri("crossed_swords") in m.value for m in at.markdown))
 sent = [m.value[2:] for m in at.markdown if m.value.startswith("- For ")]
-rx = re.compile(r"^For [a-z ]+, .+ \(.+\) is .+ than .+\. .+ comes out ahead on this factor \(.+\)\.$")
+rx = re.compile(r"^For [a-z ]+, (.+ \(.+\) is .+ than .+|.+ is [\d.]+% against [\d.]+% in .+, .+ percentage points (higher|lower))\. .+ comes out ahead on this factor \(.+\)\.$")
 check("each plain sentence reads 'For <factor>, A (value) is N percent lower than B. <winner> comes out ahead on this factor (<direction>).'",
       len(sent) == 6 and all(rx.match(x) for x in sent), sent[0] if sent else "")
 az = results_app(weights={k: 0 for k in F.ALL_KEYS})
@@ -599,7 +600,7 @@ for name, kw, _, want in cases:
           "; ".join(e.value for e in ac.exception))
 ac = open_tab(results_app(compare_a=BENTON, compare_b=PR_ID, place=2, weights={"place_size": 5}), "Compare two counties")
 check("the unranked county's reason names every missing factor in use, including Place size, in plain words",
-      any("no value for" in m and "Place size" in m and "Growth" in m and "Finance jobs" in m for m in texts(ac)) and pd.isna(PRC["place_band"]))
+      any("no value for" in m and "Place size" in m and "Growth" in m and "Finance firms" in m for m in texts(ac)) and pd.isna(PRC["place_band"]))
 check("unranked_reason never raises for any county and any set of factors in use (all 3,222 counties, all 8 factors)",
       all(isinstance(SL.unranked_reason(counties, g, F.ALL_KEYS), str) for g in counties["GEOID"]))
 say()
@@ -615,11 +616,11 @@ md_ranking = "\n".join(m.value for m in at.markdown)
 check("chart titles and axis labels (the 'why' chart's title is the heading above its legend)",
       ch["Why each county"]["layout"]["xaxis"]["title"]["text"] == "Fit score, points added by each factor (0 to 100)" and "### Why each county made your top 10" in md_ranking and
       ch["Pay against rent"]["layout"]["xaxis"]["title"]["text"].endswith("lower is better)") and ch["Pay against rent"]["layout"]["yaxis"]["title"]["text"].endswith("higher is better)") and
-      ch["Who wins"]["layout"]["xaxis"]["title"]["text"] == "Score among US counties with data (100 is best)" and
+      ch["Who wins"]["layout"]["xaxis"]["title"]["text"] == "Score, 0 to 100 (100 is best)" and
       ch["Rent over time"]["layout"]["yaxis"]["title"]["text"] == "Typical monthly rent ($)")
 heights = {k: v["layout"]["height"] for k, v in ch.items()}
 check("every chart is at least 600 pixels tall and the map (with its large legend and color bar) is at least 650", all(h >= 600 for k, h in heights.items() if k != "Where your top 10") and heights["Where your top 10"] >= 650, str(heights))
-at50 = results_app(home=BENTON, weights={"home_distance": 3}, top_n=50, top_n_rank=50, top_n_map=50)
+at50 = results_app(home=BENTON, weights={"home_distance": 3}, top_n=50, top_n_box=50)
 h50 = [s for s in specs(at50) if xtitle(s).startswith("Fit score, points added")][0]["layout"]["height"]
 check("the 'why' chart is taller, with at least 40 pixels per bar, and grows with the number of counties shown",
       heights["Why each county"] >= 40 * 10 + 200 and h50 >= 40 * 50 + 200 and h50 > heights["Why each county"], f"top 10: {heights['Why each county']} px; top 50: {h50} px")
@@ -747,7 +748,7 @@ fx = charts.chart_pay_rent(counties, exp_top, exp_top.head(10), BENTON)[2]
 key_html = [m.value for m in at.markdown if 'class="gor-key"' in m.value]
 key_items = re.findall(r'<span class="num">(\d+)</span>([^<]+)</span>', key_html[0]) if key_html else []
 check("'Pay against rent': the rank number sits on each top-county marker (instead of the name), the full name is on hover, and a key under the chart lists 'rank, county' in rank order",
-      all(t.isdigit() for t in tops_["text"]) and (lambda tp: all(x in ("middle center", "top center", "bottom center", "middle right", "middle left") for x in (tp if isinstance(tp, (list, tuple)) else [tp])) and (tp if isinstance(tp, (list, tuple)) else [tp]).count("middle center") >= 1)(tops_["textposition"]) and tops_["marker"]["size"] >= 22 and
+      all(t.isdigit() for t in tops_["text"]) and (lambda tp: all(x in ("middle center", "top center", "bottom center", "middle right", "middle left", "top right", "bottom right", "top left", "bottom left") for x in (tp if isinstance(tp, (list, tuple)) else [tp])) and (tp if isinstance(tp, (list, tuple)) else [tp]).count("middle center") >= 1)(tops_["textposition"]) and min(tops_["marker"]["size"]) >= 22 and
       all(n in h_ for n, h_ in zip(tops_["text"], tops_["hovertext"])) and all(", " in re.sub(r"<[^>]+>", "", h_).split("Rank")[0] for h_ in tops_["hovertext"]) and
       [int(n) for n, _ in key_items] == sorted(int(n) for n, _ in key_items) and [(int(n), nm) for n, nm in key_items] == fx["top_key"] and len(key_items) == fx["top_drawn"],
       f"{len(key_items)} entries; first '{key_items[0][0]} {key_items[0][1]}'" if key_items else "no key")
@@ -771,7 +772,7 @@ say()
 say("## 11. The question texts and the question method")
 check("assets/questions.json holds a scenario for each of the 15 pairs of the six data factors, at least five versions of each factor's card, and a motto for each of the 8 factors",
       {f"{a}|{b}" for a, b in itertools.combinations(F.DATA_KEYS, 2)} == set(qs["pairs"]) and set(qs["cards"]) == set(F.DATA_KEYS) and all(qs["pairs"][p]["question"].strip() for p in qs["pairs"]) and
-      all(len(v["versions"]) >= 5 and len(set(v["versions"])) == len(v["versions"]) for v in qs["cards"].values()) and set(qs["mottos"]) == set(F.ALL_KEYS) and all(qs["mottos"].values()))
+      all(len(v["versions"]) >= 5 and len(set(v["versions"])) == len(v["versions"]) for v in qs["cards"].values()) and set(qs["mottos"]) == set(F.ALL_KEYS) | {"balanced"} and all(qs["mottos"].values()))
 check("the finance salary versions read like the example, and every version names the good side of its factor in brackets",
       "A lord who pays his stewards in gold (high finance salary)" in qs["cards"]["finance_pay"]["versions"] and
       all(re.search(r"\(.+\)$", t) for v in qs["cards"].values() for t in v["versions"]))
@@ -882,8 +883,8 @@ rules, _, _ = mod.rules_from_docstring()
 check("rules 1 to 6 appear word for word (from fit_score.py's rule text)", all(r_ in md_all for r_ in rules))
 check("the Benton worked example shows 70.38 and rank 87", "= 70.38" in md_all and "rank **87**" in md_all)
 for h in ["The data", "The factors", "The questions, and how your answers become weights", "Changing your answers afterward", "How the fit score is computed", "Place size",
-          "The results page: the map, the table, the charts and the filters", "Caveats", "Credits and links"]:
-    check(f"section '{h}' is on the page", re.search(rf"^## \d\. {re.escape(h)}", md_all, re.M) is not None)
+          "The results page: the filters, the map, the table and the charts", "Compare two counties", "Caveats", "Credits and links"]:
+    check(f"section '{h}' is on the page", re.search(rf"^## \d+\. {re.escape(h)}", md_all, re.M) is not None)
 check("How this works says the same as the line above the questions", HELP in md_all)
 check("the questions, merge insertion, the 6-to-1 weights example and the 6, 3 or not used answers are explained",
       "merge insertion" in md_all and "| 1 | Finance salary | 6 | 28.6% |" in md_all and "| 6 | Disaster risk | 1 | 4.8% |" in md_all and
@@ -894,7 +895,7 @@ check("place size: the four bands with their county counts, the source, and Bent
       all(f"| {b} |" in md_all for b in (1, 2, 3, 4)) and f"{int(bc[1.0]):,}" in md_all and f"{int(bc[4.0]):,}" in md_all and "605,615" in md_all and "band 2" in md_all and
       F.FACTORS["place_size"].source_date in md_all)
 check("the results page is described: top three, the map (moved to the ranking tab), the table, both charts, 'Pay against rent', the Show top choice and the filters",
-      "your top three counties; the map; the ranking table" in md_all and "Pay against rent" in md_all and "10, 25 or 50" in md_all and "Scores and ranks stay national" in md_all)
+      "the map; the ranking table" in md_all and "your top three counties (gold, silver and bronze" in md_all and "Pay against rent" in md_all and "10, 25 or 50" in md_all and "Scores and ranks stay national" in md_all)
 check("caveats name DC and finance salary, Connecticut and Alaska code changes, CBP vs QCEW, the different years, relative scores and place size",
       all(s in md_all for s in ["District of Columbia", "Connecticut's", "Alaska", "count differently", "different years", "Scores are relative", "left out", "Place size is by area"]))
 check("credits: data sources with links and dates, the three fonts with their license, the music (public domain), and the artwork drawn for this site",
@@ -983,6 +984,166 @@ check("the app never downloads anything (no network module imported)", not (impo
 check("the app does not import data_lab, data_raw or docs", not any(re.search(r"data_(lab|raw)|docs/", s) for p, s in src.items() if p.name not in ("fit_score.py",)))
 lab = counties["NAME"] + ", " + counties["USPS"]
 check("'County, ST' labels are unique (3,222)", lab.is_unique and len(lab) == 3222)
+say()
+
+# =========================================================================== 15. the audit fixes (handoff 09)
+say("## 15. The eleven audit findings (handoff 09)")
+scores_all = charts.factor_scores_all(counties)
+
+
+def bars_average(fig, name, weights):
+    """The weighted average of one county's bars, read from the figure itself."""
+    tr = [t_ for t_ in fig["data"] if t_["name"].startswith(name)][0]
+    by_label = dict(zip(tr["y"], decode(tr["x"])))
+    return sum(weights[k] * by_label[F.FACTORS[k].label] for k in weights if weights[k]) / sum(weights.values())
+
+
+rng = random.Random(9)
+SETUPS = [("six data factors, equal", {k: 1 for k in F.DATA_KEYS}, None, 0),
+          ("quiz-style 6 to 1", dict(fs.weights_from_order(PRIORITY)), None, 0),
+          ("with distance 6 and place size 3", {**dict(fs.weights_from_order(PRIORITY[::-1])), "home_distance": 6, "place_size": 3}, BENTON, 2)]
+worst, tested = 0.0, 0
+for label_, w_, home_, place_ in SETUPS:
+    r_ = fs.rank_counties(fs.Weights(w_), home_geoid=home_, counties=counties, place_band=place_ or None)
+    picks = rng.sample(list(r_.table["GEOID"]), 20)
+    for ga_, gb_ in zip(picks[::2], picks[1::2]):
+        fig_, _, _ = charts.chart_scores(scores_all, counties, ga_, "A:" + ga_, gb_, "B:" + gb_, ranking=r_, home_geoid=home_, place_pref=place_)
+        spec_d = json.loads(fig_.to_json())
+        for g_, nm_ in ((ga_, "A:" + ga_), (gb_, "B:" + gb_)):
+            shown_fit = float(f"{r_.table.set_index('GEOID').loc[g_, 'fit_score']:.1f}")
+            worst = max(worst, abs(bars_average(spec_d, nm_, w_) - shown_fit))
+            tested += 1
+check("finding 1: for 20 random ranked counties under each of three weight setups, the weighted average of the county's bars equals the fit score shown (within 0.05)",
+      tested == 60 and worst <= 0.05 + 1e-9, f"{tested} county bars-sets; largest gap {worst:.4f}")
+ac = open_tab(results_app(), "Compare two counties")
+sp3 = by_title(ac, "Who wins")
+cap3 = [c.value for c in ac.caption if c.value.startswith("Each bar is one county's score")][0]
+avg_b = bars_average(sp3, "Benton County", {k: 1 for k in F.DATA_KEYS})
+check("finding 1: on the page, Benton's bars average its fit score (70.4), solid bars, and the caption says both counties are scored among the 1,320 ranked counties",
+      f"{avg_b:.1f}" == "70.4" and all("pattern" not in t_["marker"] for t_ in sp3["data"]) and "scored among the 1,320 ranked counties" in cap3 and "hatched" not in cap3, f"average {avg_b:.4f}")
+no_rank = counties[counties.rent_burden_pct.isna() & counties.finance_pay.notna()].iloc[0]
+an = open_tab(results_app(compare_b=no_rank.GEOID), "Compare two counties")
+sp3n = by_title(an, "Who wins")
+capn = [c.value for c in an.caption if c.value.startswith("Each bar is one county's score")][0]
+tr_u = sp3n["data"][1]
+nm_u = f"{no_rank.NAME}, {no_rank.USPS}" if no_rank.NAME == "Benton County" else no_rank.NAME
+want_u = [float(scores_all[k][no_rank.GEOID]) for k in F.DATA_KEYS if no_rank.GEOID in scores_all[k].index]
+check("finding 1: a county that is not ranked gets lighter, hatched bars scored among all counties with a value, and the caption says so",
+      tr_u["marker"]["pattern"]["shape"] == "/" and tr_u["marker"]["opacity"] < 1 and tr_u["name"].endswith("(not ranked)") and
+      [round(v, 6) for v in decode(tr_u["x"])] == [round(v, 6) for v in want_u] and "lighter, hatched bars" in capn and "scored among all counties with a value" in capn and nm_u in capn, nm_u)
+az = open_tab(results_app(weights={k: 0 for k in F.ALL_KEYS}), "Compare two counties")
+check("finding 1: with every weight 0 the six data factors are drawn hatched (scored among all counties) and the page does not fail",
+      not az.exception and all(t_["marker"]["pattern"]["shape"] == "/" and len(t_["y"]) == 6 for t_ in by_title(az, "Who wins")["data"]))
+
+# finding 2: distance and place size on the compare tab, on and off
+on = open_tab(results_app(home=BENTON, place=2, weights={"home_distance": 3, "place_size": 6}), "Compare two counties")
+sent_on = [m.value[2:] for m in on.markdown if m.value.startswith("- For ")]
+tab_on = table_with(on, "Better on this factor").set_index("Factor (unit)")
+d_row = [i for i in tab_on.index if i.startswith("Distance to home")]
+p_row = [i for i in tab_on.index if i.startswith("Place size")]
+miles = fs.distance_miles(BENTON, counties)
+check("finding 2, on: with both weights above 0 the sentences, the table and the chart include distance to home (miles) and place size (bands away, with each county's band in words)",
+      len(sent_on) == 8 and any(s_.startswith("For distance to home, Benton County is 0 miles from your home county") and f"{miles['05119']:,.0f} miles for Pulaski County" in s_ for s_ in sent_on) and
+      any(s_.startswith("For place size, Benton County is a mid-size city (same band)") for s_ in sent_on) and len(tab_on) == 9 and
+      tab_on.loc[d_row[0], "Benton County"] == "0 mi" and tab_on.loc[d_row[0], "Pulaski County"] == F.format_value("home_distance", miles["05119"]) and
+      tab_on.loc[p_row[0], "Benton County"] == "same band" and tab_on.loc[p_row[1], "Benton County"] == "Mid-size city" and tab_on.loc[p_row[1], "Pulaski County"] == "Mid-size city" and
+      tab_on.loc[p_row[0], "US median over counties with a value"].startswith("1 band away (n = ") and
+      {"Distance to home", "Place size"} <= set(by_title(on, "Who wins")["data"][0]["y"]), next((s_ for s_ in sent_on if s_.startswith("For place size")), ""))
+off = open_tab(results_app(home=BENTON, place=2), "Compare two counties")
+check("finding 2, off: with both weights at 0 (even with a home county and a place size chosen) neither appears in the sentences, the table or the chart",
+      len([m for m in off.markdown if m.value.startswith("- For ")]) == 6 and len(table_with(off, "Better on this factor")) == 6 and
+      not {"Distance to home", "Place size"} & set(by_title(off, "Who wins")["data"][0]["y"]))
+
+# findings 3, 4, 6, 10: How this works
+how = (C / "assets" / "how_this_works.md").read_text(encoding="utf-8")
+ft = SL.factor_table_markdown()
+check("finding 3: the factor table has 'Where it comes from': six factors from the county table from class, two from a new source joined by county code",
+      "| Where it comes from |" in ft and ft.count("County table from class (Weeks 8 to 11)") == 6 and ft.count("New source, joined by county code") == 2 and "metro areas joined in Week 10" in ft and "gazetteer" in ft)
+check("finding 3: a section describes the Compare two counties tab: sentences, table with US median, the score chart, and rent over time with its source and dates",
+      all(s_ in how for s_ in ("## 8. Compare two counties", "**In plain words:**", "the US median", "**Who wins on each factor:**", "**Rent over time:**",
+                               "Zillow Observed Rent Index, county file, monthly, January 2015 to September 2026, pulled 2026-11-03")))
+hist_ = pd.read_csv(C / "data_clean" / "rent_history.csv", dtype={"GEOID": str, "month": str})
+check("finding 3: the rent history really runs from January 2015 to September 2026", (hist_.month.min()[:7], hist_.month.max()[:7]) == ("2015-01", "2026-09"))
+sec7 = how[how.index("## 7."):how.index("## 8.")]
+check("finding 4: section 7 describes the charts as they are now (blues, crimson top counties with a bold outline, green home, gold star, four tinted labeled areas, numbered markers with a key)",
+      all(s_ in sec7 for s_ in ("colors ranked counties in blues", "crimson with a bold outline", "gold star", "is green", "four tinted areas, each labeled", "key under the chart")) and
+      not any(s_ in sec7 for s_ in ("are blue with a strong outline", "shaded corner", "crimson with their names")))
+check("finding 6: the Caveats sentence names Seaford, DE and has no stray digit", "(one micropolitan area, Seaford, DE, has 250,000 or more people and so is band 2)" in how and "has 1 250,000" not in how)
+visible = [how, (C / "README.md").read_text(), json.dumps(qs)]
+for state_ in (results_app(home=BENTON, place=2, weights={"home_distance": 3, "place_size": 6}), open_tab(results_app(), "Compare two counties")):
+    visible.append("\n".join(texts(state_)))
+broken = [m.group(0) for v_ in visible for m in re.finditer(r"(?<![\w.$,:#-])\d \d{1,3},\d{3}\b|\d ,\d{3}|\d,\d{4}\b|\d,\d{1,2}(?![\d.])(?=[ .)])", v_)]
+check("finding 6: no other number with a stray digit or broken spacing in How this works, the README, the question texts or the page texts", not broken, str(broken[:5]))
+sec5 = how[how.index("## 5."):how.index("**In plain words.**")]
+check("finding 10: section 5 no longer says 'all stated on the methodology page', and the old third bullet is two bullets",
+      "all stated on the methodology page" not in how and "- With exactly one kept county every county is tied, so it scores 100.\n- Two factors are computed from the visitor's choice" in sec5)
+
+# finding 5: skip and ties
+sk = click(new_app(), "skip")
+tx_sk = " ".join(texts(sk))
+arms_sk = [m.value for m in sk.markdown if 'class="gor-arms"' in m.value][0]
+check("finding 5: after Skip the summary says 'Starting weights: all equal (change them below)', there is no top factor, and the plaque is the neutral 'Balanced' one with the crossed swords",
+      "Weights:** Starting weights: all equal (change them below)" in tx_sk and "Set by your answers" not in tx_sk and "Your top factor:** none (every weight in use is the same)" in tx_sk and
+      '<div class="name">BALANCED</div>' in arms_sk and theme.emblem_uri("crossed_swords") in arms_sk and qs["mottos"]["balanced"] in arms_sk and "tied with" not in arms_sk)
+sk.selectbox(key=f"wd_growth_{sk.session_state['controls_version']}").select(9)
+sk = sk.run()
+tx_sk2 = " ".join(texts(sk))
+check("finding 5: after Skip, changing one weight gives that factor's coat of arms and 'Set by you'",
+      "Your top factor:** Growth" in tx_sk2 and "Weights:** Set by you (you changed them)" in tx_sk2 and "Starting weights" not in tx_sk2)
+tie = results_app(weights={"finance_pay": 9, "growth": 9})
+tx_t = " ".join(texts(tie))
+arms_t = [m.value for m in tie.markdown if 'class="gor-arms"' in m.value][0]
+check("finding 5: a tie at the top (not all equal) shows '(tied with ...)' on the summary line and above the plaque",
+      "Your top factor:** Finance salary (tied with Growth)" in tx_t and "YOUR COAT OF ARMS (tied with Growth)" in arms_t and '<div class="name">FINANCE SALARY</div>' in arms_t)
+w_tie = {**{k: 0 for k in F.ALL_KEYS}, "rent_burden": 6, "growth": 3, "home_distance": 6}
+check("finding 5: the tie rule takes the factor the quiz ranked first (distance and place size, which the quiz does not rank, come after)",
+      SL.arms(w_tie, PRIORITY) == ("rent_burden", ["home_distance"], False) and SL.arms({"finance_pay": 5, "growth": 5, "rent_burden": 1}, ["growth", "finance_pay"])[:2] == ("growth", ["finance_pay"]) and
+      SL.arms({"growth": 4}) == ("growth", [], False) and SL.arms({k: 0 for k in F.ALL_KEYS}) == (None, [], False))
+check("finding 5: the rule is stated on How this works", "\"Balanced\" coat of arms" in how and "(tied with ...)" in how and "the one your answers ranked first" in how)
+
+# finding 7: the home state list
+q1 = click(new_app(seed=4), "begin")
+opts_ = list(q1.selectbox(key="q_home_state").options)[1:]
+check("finding 7: states read 'Arkansas (AR)', sorted by name (52), on the question and on the results screen",
+      len(opts_) == 52 and "Arkansas (AR)" in opts_ and opts_ == sorted(opts_) and opts_[:4] == ["Alabama (AL)", "Alaska (AK)", "Arizona (AZ)", "Arkansas (AR)"] and
+      "Arkansas (AR)" in list(sk.selectbox(key=f"r_home_state_{sk.session_state['controls_version']}").options))
+check("finding 7: 'This is my home county' is disabled until a county is picked, and the CSS makes a disabled card look disabled (gray, dashed, not-allowed cursor)",
+      q1.button(key="home_use").disabled and re.search(r"button:disabled[^{]*\{[^}]*dashed[^}]*cursor: not-allowed", theme.css().replace("{{", "{")) is not None)
+
+# finding 8: only ten numbers
+for n_ in (25, 50):
+    a_n = results_app(top_n=n_, top_n_box=n_)
+    tr_n = [t_ for t_ in by_title(a_n, "Pay against rent")["data"] if t_["name"] == f"Your top {n_} counties"][0]
+    nums = sorted(int(x) for x in tr_n["text"] if x)
+    key_n = re.findall(r'<span class="num">(\d+)</span>', [m.value for m in a_n.markdown if 'class="gor-key"' in m.value][0])
+    check(f"finding 8, Show top {n_}: only the first ten markers carry numbers; the other {n_ - 10} are smaller crimson dots with their names on hover; the key lists the ten",
+          len(tr_n["text"]) == n_ and nums == list(range(1, 11)) and [int(x) for x in key_n] == nums and tr_n["marker"]["color"] == charts.TOP_COLOR and
+          sorted(set(tr_n["marker"]["size"])) == [13, 24] and all("<b>" in h_ for h_ in tr_n["hovertext"]))
+
+# finding 9: the rename
+vis9 = "\n".join(p.read_text(encoding="utf-8") for p in [C / "app.py", C / "app_common.py", C / "site_lib.py", C / "charts.py", C / "factors.py", C / "theme.py", C / "README.md", C / "assets" / "how_this_works.md"] + sorted((C / "views").glob("*.py"))) + json.dumps(qs)
+check("finding 9: 'Finance firms' everywhere a visitor reads, no 'Finance jobs' left, the unit line and the code key finance_jobs unchanged",
+      not re.search(r"finance[ -]jobs\b(?! value)(?<!insurance jobs)", vis9.replace("private finance and insurance jobs", ""), re.I) and F.FACTORS["finance_jobs"].label == "Finance firms" and
+      F.FACTORS["finance_jobs"].unit == "finance and insurance businesses per 10,000 residents")
+
+# finding 10: wording and polish
+s_pp = SL.compare_sentence("unemployment", "A", "B", 2.4, 3.2)
+check("finding 10: percentages are compared in percentage points", s_pp.startswith("For job market, A is 2.4% against 3.2% in B, 0.8 percentage points lower.") and
+      "percent lower" not in SL.compare_sentence("rent_burden", "A", "B", 20.0, 25.0), s_pp)
+wt_el = [d for d in results_app().dataframe if "Weight (0 to 10)" in d.value.columns][0]
+check("finding 10: the weights table shows every share with one decimal (20.0%, 16.7%)", "%.1f%%" in wt_el.proto.columns)
+rk_ = results_app()
+heads_r = [h.value for h in rk_.header]
+heads_c = [h.value for h in ac.header]
+check("finding 10: 'Who wins on each factor', 'Rent over time' and 'Pay against rent' each have one styled section heading and no Plotly title",
+      heads_c.count("Who wins on each factor") == 1 and heads_c.count("Rent over time") == 1 and heads_r.count("Pay against rent") == 1 and
+      all(not s_["layout"].get("title", {}).get("text") for s_ in specs(ac) + [by_title(rk_, "Pay against rent")]))
+
+# finding 11: repository text
+readme = (C / "README.md").read_text(encoding="utf-8")
+check("finding 11: the README says six priorities, ranks every county that has a value for each factor in use (1,320 with all six), and says Finance firms; CLAUDE.md's title says The Game of Rent",
+      "six priorities" in readme and "seven" not in readme and "ranks every county that has a value for each factor you use (1,320 counties with all six data factors)" in readme and
+      "| Finance firms |" in readme and (C / "CLAUDE.md").read_text(encoding="utf-8").splitlines()[0] == "# Capstone: The Game of Rent, where should a finance graduate live?")
 say()
 
 failed = [n for n, ok in results if not ok]

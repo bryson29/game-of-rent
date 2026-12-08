@@ -40,7 +40,7 @@ def render():
     with st.container(border=True, key="filters"):
         st.subheader("Filters")
         st.caption("Filters hide counties; they do not change scores.")
-        shared.show_controls("map", counties)
+        shared.show_controls(counties)
         shown = AC.shown_table(table, counties)
         shared.filter_note(s["counties_ranked"], len(shown))
     top_n = ss["top_n"]
@@ -70,7 +70,6 @@ def render():
 
     # 3. the ranking table, condensed
     st.header("The ranking")
-    shared.show_controls("rank", counties, filters=False)
     st.markdown(SL.ranking_html(shown, used, top_n), unsafe_allow_html=True)
     st.caption(f"Ranked by fit score out of 100 under your weights; counties with the same fit score share a rank. "
                f"The unit of each factor is under its name. n = {s['counties_ranked']:,} ranked counties; the table shows the top {min(top_n, len(shown))}. "
@@ -87,7 +86,8 @@ def render():
                f"{f1['marks']} bar pieces drawn. {SL.SOURCES_NOTE} Data table built {SL.DATA_DATE}.")
 
     # 5. pay against rent
-    fig2, d2, f2 = charts.chart_pay_rent(counties, table, top, home_geoid=ss["home_geoid"])
+    st.header("Pay against rent")
+    fig2, d2, f2 = charts.chart_pay_rent(counties, table, top, home_geoid=ss["home_geoid"], show_title=False)
     st.plotly_chart(fig2, width="stretch", key="chart_pay_rent")
     if f2["top_key"]:
         st.markdown(SL.top_key_html(f2["top_key"]), unsafe_allow_html=True)
@@ -101,7 +101,13 @@ def render():
         name, rb, fp = f2["largest_outside"]
         note += (f" The axes are cut so that the crowd of counties can be read: {f2['n_outside']:,} ranked counties fall outside them "
                  f"(the largest is {name}, with finance salary of ${fp:,.0f} and rent burden of {rb:.1f}%).")
-    st.caption(f"Each dot is one ranked county (n = {f2['marks']:,} dots drawn of {f2['n_ranked']:,} ranked). The {f2['top_drawn']} crimson markers are your top counties, numbered by rank (the key under the chart gives the names; hover for the full name); "
+    if f2["top_drawn"] > f2["numbered"]:
+        top_note = (f"The {f2['top_drawn']} crimson markers are your top counties: the first {f2['numbered']} are numbered by rank (the key under the chart "
+                    "gives their names), the others are smaller dots without numbers; hover over any marker for its name; ")
+    else:
+        top_note = (f"The {f2['top_drawn']} crimson markers are your top counties, numbered by rank (the key under the chart gives the names; hover for the "
+                    "full name); ")
+    st.caption(f"Each dot is one ranked county (n = {f2['marks']:,} dots drawn of {f2['n_ranked']:,} ranked). {top_note}"
                f"all other ranked counties are small and gray.{home_note} The dashed lines are at the median rent burden ({f2['median_rent_burden']:.1f}% of income) and the median "
                f"finance salary (${f2['median_finance_pay']:,.0f} a year) of the {f2['n_drawn_ranked']:,} ranked counties with both values, so half of those counties are on each side of each line; "
                f"the four areas they make are tinted and labeled: more pay or less pay, less rent or more rent.{note} "

@@ -1,4 +1,4 @@
-# Capstone: The Compounding Interest World, where should a finance graduate live?
+# Capstone: The Game of Rent, where should a finance graduate live?
 
 This folder (capstone/) is my FDA I capstone: a Streamlit website, its own git
 repository, pushed to a public GitHub repo and deployed on Streamlit Community

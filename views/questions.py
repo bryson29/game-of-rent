@@ -8,6 +8,7 @@ import streamlit as st
 import app_common as AC
 import factors as F
 import quiz as Q
+import site_lib as SL
 import theme
 
 
@@ -104,8 +105,9 @@ def render():
             t = qs["home"]
             st.header(t["question"])
             st.write(t["help"])
-            states = sorted(counties["USPS"].unique())
-            state = st.selectbox("Home state", ["(choose a state)"] + states, key="q_home_state")
+            states = SL.states_by_name(counties["USPS"])
+            state = st.selectbox("Home state", ["(choose a state)"] + states, key="q_home_state",
+                                 format_func=lambda c: c if c == "(choose a state)" else SL.state_label(c))
             geoid = None
             if state != "(choose a state)":
                 sub = counties[counties.USPS == state].sort_values("NAME")

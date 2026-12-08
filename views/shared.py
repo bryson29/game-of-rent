@@ -1,39 +1,30 @@
-"""Controls shared by the map and the ranking table: "Show top" and the "Show only" filters.
+"""The one set of "Show top" and "Show only" controls, in the Filters panel of the ranking tab.
 
-The same value is kept in st.session_state ("top_n", "filter_states", "within_miles") and mirrored into the widget that
-shows it (one above the map with the filters, one above the table with "Show top"), so changing it in one place changes the
-other and the table and the map always show the same set. The filters only HIDE counties; scores and ranks stay national
-(fit_score.filter_table).
+The values are kept in st.session_state ("top_n", "filter_states", "within_miles"), which outlives the widgets (Streamlit forgets a widget's
+value while its tab is not drawn), and the map, the table and the charts all read them, so they always show the same set. The filters only
+HIDE counties; scores and ranks stay national (fit_score.filter_table).
 """
 import streamlit as st
 
 import app_common as AC
-
-PREFIXES = ("rank", "map")
-
-
-def _sync(canon):
-    def cb(src):
-        ss = st.session_state
-        ss[canon] = ss[src]
-        for p in PREFIXES:
-            ss[f"{canon}_{p}"] = ss[canon]
-    return cb
+import site_lib as SL
 
 
-def show_controls(prefix, counties, filters=True):
-    """Draw 'Show top' (10, 25, 50) and, if filters is True, the 'Show only' filters. Returns nothing; read st.session_state."""
+def _keep(canon):
+    st.session_state[canon] = st.session_state[f"{canon}_box"]
+
+
+def show_controls(counties):
+    """Draw 'Show top' (10, 25, 50) and the 'Show only' filters. Returns nothing; read st.session_state."""
     ss = st.session_state
     cols = st.columns([2, 3, 3])
-    cols[0].radio("Show top", [10, 25, 50], horizontal=True, key=f"top_n_{prefix}", on_change=_sync("top_n"), args=(f"top_n_{prefix}",))
-    if not filters:
-        return
-    states = sorted(counties["USPS"].unique())
-    cols[1].multiselect("Show only these states (empty = all states)", states, key=f"filter_states_{prefix}",
-                        on_change=_sync("filter_states"), args=(f"filter_states_{prefix}",))
+    cols[0].radio("Show top", [10, 25, 50], horizontal=True, key="top_n_box", on_change=_keep, args=("top_n",))
+    states = SL.states_by_name(counties["USPS"])
+    cols[1].multiselect("Show only these states (empty = all states)", states, format_func=SL.state_label, key="filter_states_box",
+                        on_change=_keep, args=("filter_states",))
     if ss["home_geoid"]:
-        cols[2].slider("Within this many miles of home (5,000 = no limit)", 50, AC.NO_LIMIT_MILES, step=50, key=f"within_miles_{prefix}",
-                       on_change=_sync("within_miles"), args=(f"within_miles_{prefix}",))
+        cols[2].slider("Within this many miles of home (5,000 = no limit)", 50, AC.NO_LIMIT_MILES, step=50, key="within_miles_box",
+                       on_change=_keep, args=("within_miles",))
     else:
         cols[2].caption("Choose a home county above to filter by distance from home.")
 

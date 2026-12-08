@@ -29,7 +29,7 @@
     {
      "label": "trade-off 1",
      "cards": 2,
-     "tallest": 90,
+     "tallest": 117,
      "ok": true
     },
     {
@@ -41,7 +41,7 @@
     {
      "label": "trade-off 3",
      "cards": 2,
-     "tallest": 117,
+     "tallest": 90,
      "ok": true
     },
     {
@@ -53,7 +53,7 @@
     {
      "label": "trade-off 5",
      "cards": 2,
-     "tallest": 117,
+     "tallest": 90,
      "ok": true
     },
     {
@@ -108,6 +108,28 @@
     "error": null,
     "label": "Music: on"
    },
+   "home_button_before": {
+    "disabled": true,
+    "border": "dashed",
+    "cursor": "not-allowed",
+    "background": "rgb(236, 238, 241)"
+   },
+   "state_search": {
+    "AR": [
+     "Arizona (AZ)",
+     "Arkansas (AR)",
+     "Delaware (DE)",
+     "Maryland (MD)",
+     "North Carolina (NC)",
+     "South Carolina (SC)",
+     "Rhode Island (RI)",
+     "California (CA)",
+     "New Hampshire (NH)"
+    ],
+    "Arkansas": [
+     "Arkansas (AR)"
+    ]
+   },
    "muted": {
     "paused": true,
     "stored": "1",
@@ -125,7 +147,7 @@
    "trade_off_questions": 9,
    "results_overflow": false,
    "overlap_page": {
-    "texts": 319,
+    "texts": 315,
     "overlaps": [],
     "n": 0
    },
@@ -185,15 +207,50 @@
      "Reset"
     ]
    },
+   "show_top_controls": 1,
+   "scatter_by_top": {
+    "25": {
+     "texts": 29,
+     "overlaps": [],
+     "n": 0,
+     "numbers": 10
+    },
+    "50": {
+     "texts": 29,
+     "overlaps": [],
+     "n": 0,
+     "numbers": 10
+    },
+    "10": {
+     "texts": 29,
+     "overlaps": [],
+     "n": 0,
+     "numbers": 10
+    }
+   },
    "compare_overflow": false,
+   "compare_overlaps": {
+    "texts": 37,
+    "overlaps": [],
+    "n": 0
+   },
+   "score_axis_ticks": [
+    "0",
+    "20",
+    "40",
+    "60",
+    "80",
+    "100"
+   ],
    "how_overflow": false,
    "map_ms": [
-    792,
-    820,
-    841,
-    618,
-    613
-   ]
+    620,
+    569,
+    580,
+    570,
+    555
+   ],
+   "skip_plaque": "BALANCED"
   },
   "1280": {
    "questions": [
@@ -224,7 +281,7 @@
     {
      "label": "trade-off 1",
      "cards": 2,
-     "tallest": 90,
+     "tallest": 117,
      "ok": true
     },
     {
@@ -236,19 +293,19 @@
     {
      "label": "trade-off 3",
      "cards": 2,
-     "tallest": 117,
+     "tallest": 90,
      "ok": true
     },
     {
      "label": "trade-off 4",
      "cards": 2,
-     "tallest": 117,
+     "tallest": 90,
      "ok": true
     },
     {
      "label": "trade-off 5",
      "cards": 2,
-     "tallest": 90,
+     "tallest": 117,
      "ok": true
     },
     {
@@ -271,12 +328,6 @@
     },
     {
      "label": "trade-off 9",
-     "cards": 2,
-     "tallest": 90,
-     "ok": true
-    },
-    {
-     "label": "trade-off 10",
      "cards": 2,
      "tallest": 90,
      "ok": true
@@ -309,6 +360,28 @@
     "error": null,
     "label": "Music: on"
    },
+   "home_button_before": {
+    "disabled": true,
+    "border": "dashed",
+    "cursor": "not-allowed",
+    "background": "rgb(236, 238, 241)"
+   },
+   "state_search": {
+    "AR": [
+     "Arizona (AZ)",
+     "Arkansas (AR)",
+     "Delaware (DE)",
+     "Maryland (MD)",
+     "North Carolina (NC)",
+     "South Carolina (SC)",
+     "Rhode Island (RI)",
+     "California (CA)",
+     "New Hampshire (NH)"
+    ],
+    "Arkansas": [
+     "Arkansas (AR)"
+    ]
+   },
    "muted": {
     "paused": true,
     "stored": "1",
@@ -323,10 +396,10 @@
     "stored": "0",
     "label": "Music: on"
    },
-   "trade_off_questions": 10,
+   "trade_off_questions": 9,
    "results_overflow": false,
    "overlap_page": {
-    "texts": 319,
+    "texts": 315,
     "overlaps": [],
     "n": 0
    },
@@ -386,8 +459,43 @@
      "Reset"
     ]
    },
+   "show_top_controls": 1,
+   "scatter_by_top": {
+    "25": {
+     "texts": 29,
+     "overlaps": [],
+     "n": 0,
+     "numbers": 10
+    },
+    "50": {
+     "texts": 29,
+     "overlaps": [],
+     "n": 0,
+     "numbers": 10
+    },
+    "10": {
+     "texts": 29,
+     "overlaps": [],
+     "n": 0,
+     "numbers": 10
+    }
+   },
    "compare_overflow": false,
-   "how_overflow": false
+   "compare_overlaps": {
+    "texts": 37,
+    "overlaps": [],
+    "n": 0
+   },
+   "score_axis_ticks": [
+    "0",
+    "20",
+    "40",
+    "60",
+    "80",
+    "100"
+   ],
+   "how_overflow": false,
+   "skip_plaque": "BALANCED"
   },
   "1024": {
    "questions": [
@@ -460,11 +568,17 @@
     {
      "label": "trade-off 8",
      "cards": 2,
-     "tallest": 90,
+     "tallest": 117,
      "ok": true
     },
     {
      "label": "trade-off 9",
+     "cards": 2,
+     "tallest": 117,
+     "ok": true
+    },
+    {
+     "label": "trade-off 10",
      "cards": 2,
      "tallest": 117,
      "ok": true
@@ -497,6 +611,28 @@
     "error": null,
     "label": "Music: on"
    },
+   "home_button_before": {
+    "disabled": true,
+    "border": "dashed",
+    "cursor": "not-allowed",
+    "background": "rgb(236, 238, 241)"
+   },
+   "state_search": {
+    "AR": [
+     "Arizona (AZ)",
+     "Arkansas (AR)",
+     "Delaware (DE)",
+     "Maryland (MD)",
+     "North Carolina (NC)",
+     "South Carolina (SC)",
+     "Rhode Island (RI)",
+     "California (CA)",
+     "New Hampshire (NH)"
+    ],
+    "Arkansas": [
+     "Arkansas (AR)"
+    ]
+   },
    "muted": {
     "paused": true,
     "stored": "1",
@@ -511,10 +647,10 @@
     "stored": "0",
     "label": "Music: on"
    },
-   "trade_off_questions": 9,
+   "trade_off_questions": 10,
    "results_overflow": false,
    "overlap_page": {
-    "texts": 319,
+    "texts": 315,
     "overlaps": [],
     "n": 0
    },
@@ -574,8 +710,43 @@
      "Reset"
     ]
    },
+   "show_top_controls": 1,
+   "scatter_by_top": {
+    "25": {
+     "texts": 29,
+     "overlaps": [],
+     "n": 0,
+     "numbers": 10
+    },
+    "50": {
+     "texts": 29,
+     "overlaps": [],
+     "n": 0,
+     "numbers": 10
+    },
+    "10": {
+     "texts": 29,
+     "overlaps": [],
+     "n": 0,
+     "numbers": 10
+    }
+   },
    "compare_overflow": false,
-   "how_overflow": false
+   "compare_overlaps": {
+    "texts": 37,
+    "overlaps": [],
+    "n": 0
+   },
+   "score_axis_ticks": [
+    "0",
+    "20",
+    "40",
+    "60",
+    "80",
+    "100"
+   ],
+   "how_overflow": false,
+   "skip_plaque": "BALANCED"
   },
   "768": {
    "questions": [
@@ -606,7 +777,7 @@
     {
      "label": "trade-off 1",
      "cards": 2,
-     "tallest": 171,
+     "tallest": 144,
      "ok": true
     },
     {
@@ -642,13 +813,13 @@
     {
      "label": "trade-off 7",
      "cards": 2,
-     "tallest": 171,
+     "tallest": 144,
      "ok": true
     },
     {
      "label": "trade-off 8",
      "cards": 2,
-     "tallest": 144,
+     "tallest": 171,
      "ok": true
     },
     {
@@ -691,6 +862,28 @@
     "error": null,
     "label": "Music: on"
    },
+   "home_button_before": {
+    "disabled": true,
+    "border": "dashed",
+    "cursor": "not-allowed",
+    "background": "rgb(236, 238, 241)"
+   },
+   "state_search": {
+    "AR": [
+     "Arizona (AZ)",
+     "Arkansas (AR)",
+     "Delaware (DE)",
+     "Maryland (MD)",
+     "North Carolina (NC)",
+     "South Carolina (SC)",
+     "Rhode Island (RI)",
+     "California (CA)",
+     "New Hampshire (NH)"
+    ],
+    "Arkansas": [
+     "Arkansas (AR)"
+    ]
+   },
    "muted": {
     "paused": true,
     "stored": "1",
@@ -708,7 +901,7 @@
    "trade_off_questions": 10,
    "results_overflow": false,
    "overlap_page": {
-    "texts": 315,
+    "texts": 311,
     "overlaps": [],
     "n": 0
    },
@@ -768,8 +961,43 @@
      "Reset"
     ]
    },
+   "show_top_controls": 1,
+   "scatter_by_top": {
+    "25": {
+     "texts": 25,
+     "overlaps": [],
+     "n": 0,
+     "numbers": 10
+    },
+    "50": {
+     "texts": 25,
+     "overlaps": [],
+     "n": 0,
+     "numbers": 10
+    },
+    "10": {
+     "texts": 25,
+     "overlaps": [],
+     "n": 0,
+     "numbers": 10
+    }
+   },
    "compare_overflow": false,
-   "how_overflow": false
+   "compare_overlaps": {
+    "texts": 37,
+    "overlaps": [],
+    "n": 0
+   },
+   "score_axis_ticks": [
+    "0",
+    "20",
+    "40",
+    "60",
+    "80",
+    "100"
+   ],
+   "how_overflow": false,
+   "skip_plaque": "BALANCED"
   },
   "390": {
    "questions": [
@@ -800,7 +1028,7 @@
     {
      "label": "trade-off 1",
      "cards": 2,
-     "tallest": 117,
+     "tallest": 90,
      "ok": true
     },
     {
@@ -830,7 +1058,7 @@
     {
      "label": "trade-off 6",
      "cards": 2,
-     "tallest": 90,
+     "tallest": 117,
      "ok": true
     },
     {
@@ -847,6 +1075,12 @@
     },
     {
      "label": "trade-off 9",
+     "cards": 2,
+     "tallest": 117,
+     "ok": true
+    },
+    {
+     "label": "trade-off 10",
      "cards": 2,
      "tallest": 117,
      "ok": true
@@ -879,6 +1113,28 @@
     "error": null,
     "label": "Music: on"
    },
+   "home_button_before": {
+    "disabled": true,
+    "border": "dashed",
+    "cursor": "not-allowed",
+    "background": "rgb(236, 238, 241)"
+   },
+   "state_search": {
+    "AR": [
+     "Arizona (AZ)",
+     "Arkansas (AR)",
+     "Delaware (DE)",
+     "Maryland (MD)",
+     "North Carolina (NC)",
+     "South Carolina (SC)",
+     "Rhode Island (RI)",
+     "California (CA)",
+     "New Hampshire (NH)"
+    ],
+    "Arkansas": [
+     "Arkansas (AR)"
+    ]
+   },
    "muted": {
     "paused": true,
     "stored": "1",
@@ -893,10 +1149,10 @@
     "stored": "0",
     "label": "Music: on"
    },
-   "trade_off_questions": 9,
+   "trade_off_questions": 10,
    "results_overflow": false,
    "overlap_page": {
-    "texts": 309,
+    "texts": 305,
     "overlaps": [],
     "n": 0
    },
@@ -956,10 +1212,45 @@
      "Reset"
     ]
    },
+   "show_top_controls": 1,
+   "scatter_by_top": {
+    "25": {
+     "texts": 25,
+     "overlaps": [],
+     "n": 0,
+     "numbers": 10
+    },
+    "50": {
+     "texts": 25,
+     "overlaps": [],
+     "n": 0,
+     "numbers": 10
+    },
+    "10": {
+     "texts": 25,
+     "overlaps": [],
+     "n": 0,
+     "numbers": 10
+    }
+   },
    "compare_overflow": false,
-   "how_overflow": false
+   "compare_overlaps": {
+    "texts": 33,
+    "overlaps": [],
+    "n": 0
+   },
+   "score_axis_ticks": [
+    "0",
+    "20",
+    "40",
+    "60",
+    "80",
+    "100"
+   ],
+   "how_overflow": false,
+   "skip_plaque": "BALANCED"
   }
  },
- "map_median_warm_ms": 719.0,
+ "map_median_warm_ms": 569.5,
  "bad": []
 }

@@ -40,7 +40,7 @@
 - **PASS** values in the table are formatted with their units by factors.py, and blanks would read 'no data', never 0
 
 ## 4. The order of the ranking tab; the table and the map show the same top N
-- **PASS** the order is: top three, map, ranking table, 'Why each county made your top 10' chart, 'Pay against rent' chart: Your top three > plotly:Where your top 10 counties are > The ranking > why-heading > plotly:Pay against rent
+- **PASS** the order is: top three, map, ranking table, 'Why each county made your top 10' chart, 'Pay against rent' chart: Your top three > plotly:Where your top 10 counties are > The ranking > why-heading > Pay against rent > plotly:Pay against rent
 - **PASS** the top three are large and first: three cards, rank 1 marked bigger, each with 'County, ST', its fit score and its two strongest factors with values
 - **PASS** the top three are gold, silver and bronze: cards gor-top1, gor-top2, gor-top3 with a numbered rank badge, and the CSS gives them a gold, a silver and a bronze border and tint
 - **PASS** the filters are in their own box titled 'Filters' with the note 'Filters hide counties; they do not change scores.', holding Show top, Show only these states and Within N miles (before the top three)
@@ -48,7 +48,7 @@
 - **PASS** Show top 10: the table and the map show the same 10 counties: map trace 'Top 10 counties (strong outline)'; chart title 'Where your top 10 counties are'
 - **PASS** Show top 25: the table and the map show the same 25 counties: map trace 'Top 25 counties (strong outline)'; chart title 'Where your top 25 counties are'
 - **PASS** Show top 50: the table and the map show the same 50 counties: map trace 'Top 50 counties (strong outline)'; chart title 'Where your top 50 counties are'
-- **PASS** the choice is shared: changing it above the table changes the map and the radio above the map too
+- **PASS** there is one 'Show top' control (in the Filters panel), and the table, the map and the 'why' chart all follow it
 - **PASS** the map: home county in its own color labeled Home, a marker on the #1 county, gray counties named 'not ranked (no data for a factor you chose)'
 - **PASS** map: title, legend and colorbar title with units, and the caption says what gray means
 - **PASS** map: every ranked county is colored by fit score (top or ranked) and every other county is gray: 1,320 ranked, 1,902 gray
@@ -98,7 +98,7 @@
 - **PASS** the compare tab defaults to Benton County, AR and Pulaski County, AR
 - **PASS** only the compare tab is drawn: its two charts (who wins, rent over time) and no ranking-tab chart
 - **PASS** the compare tab heading has the crossed swords
-- **PASS** each plain sentence reads 'For <factor>, A (value) is N percent lower than B. <winner> comes out ahead on this factor (<direction>).': For rent burden, Benton County (22.3%) is 10 percent lower than Pulaski County. Benton County comes out ahead on this factor (lower is better).
+- **PASS** each plain sentence reads 'For <factor>, A (value) is N percent lower than B. <winner> comes out ahead on this factor (<direction>).': For rent burden, Benton County is 22.3% against 24.9% in Pulaski County, 2.6 percentage points lower. Benton County comes out ahead on this factor (lower is better).
 - **PASS** every weight 0: the ranking tab says so and draws nothing
 - **PASS** every weight 0: the compare tab says there is no fit score
 - **PASS** choosing Big city: the ranking tab lists place size with 'same band' for the top counties
@@ -179,7 +179,8 @@
 - **PASS** section 'Changing your answers afterward' is on the page
 - **PASS** section 'How the fit score is computed' is on the page
 - **PASS** section 'Place size' is on the page
-- **PASS** section 'The results page: the map, the table, the charts and the filters' is on the page
+- **PASS** section 'The results page: the filters, the map, the table and the charts' is on the page
+- **PASS** section 'Compare two counties' is on the page
 - **PASS** section 'Caveats' is on the page
 - **PASS** section 'Credits and links' is on the page
 - **PASS** How this works says the same as the line above the questions
@@ -213,5 +214,34 @@
 - **PASS** the app does not import data_lab, data_raw or docs
 - **PASS** 'County, ST' labels are unique (3,222)
 
+## 15. The eleven audit findings (handoff 09)
+- **PASS** finding 1: for 20 random ranked counties under each of three weight setups, the weighted average of the county's bars equals the fit score shown (within 0.05): 60 county bars-sets; largest gap 0.0500
+- **PASS** finding 1: on the page, Benton's bars average its fit score (70.4), solid bars, and the caption says both counties are scored among the 1,320 ranked counties: average 70.3752
+- **PASS** finding 1: a county that is not ranked gets lighter, hatched bars scored among all counties with a value, and the caption says so: Barbour County
+- **PASS** finding 1: with every weight 0 the six data factors are drawn hatched (scored among all counties) and the page does not fail
+- **PASS** finding 2, on: with both weights above 0 the sentences, the table and the chart include distance to home (miles) and place size (bands away, with each county's band in words): For place size, Benton County is a mid-size city (same band) and Pulaski County is a mid-size city (same band). Neither comes out ahead on this factor.
+- **PASS** finding 2, off: with both weights at 0 (even with a home county and a place size chosen) neither appears in the sentences, the table or the chart
+- **PASS** finding 3: the factor table has 'Where it comes from': six factors from the county table from class, two from a new source joined by county code
+- **PASS** finding 3: a section describes the Compare two counties tab: sentences, table with US median, the score chart, and rent over time with its source and dates
+- **PASS** finding 3: the rent history really runs from January 2015 to September 2026
+- **PASS** finding 4: section 7 describes the charts as they are now (blues, crimson top counties with a bold outline, green home, gold star, four tinted labeled areas, numbered markers with a key)
+- **PASS** finding 6: the Caveats sentence names Seaford, DE and has no stray digit
+- **PASS** finding 6: no other number with a stray digit or broken spacing in How this works, the README, the question texts or the page texts: []
+- **PASS** finding 10: section 5 no longer says 'all stated on the methodology page', and the old third bullet is two bullets
+- **PASS** finding 5: after Skip the summary says 'Starting weights: all equal (change them below)', there is no top factor, and the plaque is the neutral 'Balanced' one with the crossed swords
+- **PASS** finding 5: after Skip, changing one weight gives that factor's coat of arms and 'Set by you'
+- **PASS** finding 5: a tie at the top (not all equal) shows '(tied with ...)' on the summary line and above the plaque
+- **PASS** finding 5: the tie rule takes the factor the quiz ranked first (distance and place size, which the quiz does not rank, come after)
+- **PASS** finding 5: the rule is stated on How this works
+- **PASS** finding 7: states read 'Arkansas (AR)', sorted by name (52), on the question and on the results screen
+- **PASS** finding 7: 'This is my home county' is disabled until a county is picked, and the CSS makes a disabled card look disabled (gray, dashed, not-allowed cursor)
+- **PASS** finding 8, Show top 25: only the first ten markers carry numbers; the other 15 are smaller crimson dots with their names on hover; the key lists the ten
+- **PASS** finding 8, Show top 50: only the first ten markers carry numbers; the other 40 are smaller crimson dots with their names on hover; the key lists the ten
+- **PASS** finding 9: 'Finance firms' everywhere a visitor reads, no 'Finance jobs' left, the unit line and the code key finance_jobs unchanged
+- **PASS** finding 10: percentages are compared in percentage points: For job market, A is 2.4% against 3.2% in B, 0.8 percentage points lower. A comes out ahead on this factor (lower is better).
+- **PASS** finding 10: the weights table shows every share with one decimal (20.0%, 16.7%)
+- **PASS** finding 10: 'Who wins on each factor', 'Rent over time' and 'Pay against rent' each have one styled section heading and no Plotly title
+- **PASS** finding 11: the README says six priorities, ranks every county that has a value for each factor in use (1,320 with all six), and says Finance firms; CLAUDE.md's title says The Game of Rent
+
 ## Summary
-179 of 179 checks passed.
+207 of 207 checks passed.

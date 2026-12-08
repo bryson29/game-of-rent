@@ -54,7 +54,7 @@ FACTOR_LIST = [
         "Rent is the biggest bill for most households; a high share leaves little to save or invest.",
         _pct, short_unit="of household income"),
     Factor(
-        "finance_jobs", "finance_jobs_per_10k", "Finance jobs",
+        "finance_jobs", "finance_jobs_per_10k", "Finance firms",
         "finance and insurance businesses per 10,000 residents", HIGHER,
         "Census County Business Patterns, 2023; Census population estimates, 2024",
         "How many finance and insurance businesses (banks, brokers, insurers and similar) the county has for every 10,000 residents.",
@@ -101,6 +101,13 @@ FACTOR_LIST = [
 ]
 
 FACTORS = {f.key: f for f in FACTOR_LIST}
+
+# where each factor comes from, for the "Where it comes from" column of the factor table: the county table built in class, or a new source
+CLASS_TABLE = "County table from class (Weeks 8 to 11)"
+NEW_SOURCE = "New source, joined by county code"
+ORIGIN = {"rent_burden": CLASS_TABLE, "finance_jobs": f"{NEW_SOURCE} (County Business Patterns 2023)", "finance_pay": f"{NEW_SOURCE} (BLS QCEW 2025)",
+          "unemployment": CLASS_TABLE, "disaster_risk": CLASS_TABLE, "growth": CLASS_TABLE,
+          "home_distance": f"{CLASS_TABLE}: county gazetteer", "place_size": f"{CLASS_TABLE}: metro areas joined in Week 10"}
 ALL_KEYS = [f.key for f in FACTOR_LIST]                 # in table order
 DATA_KEYS = [f.key for f in FACTOR_LIST if f.column]    # the six data factors
 DISTANCE_KEY = "home_distance"
@@ -135,7 +142,7 @@ def value_with_unit(key: str, value) -> str:
 
 def factor_table_rows(keys=None):
     """Rows for the factor table on 'How this works': label, what it measures (with
-    unit), better when, source and date."""
+    unit), better when, source and date, and where it comes from."""
     rows = []
     for k in (keys or ALL_KEYS):
         f = FACTORS[k]
@@ -144,5 +151,6 @@ def factor_table_rows(keys=None):
             "measures": f"{f.description} Unit: {f.unit}.",
             "better_when": f.better_when,
             "source_date": f.source_date,
+            "origin": ORIGIN[k],
         })
     return rows

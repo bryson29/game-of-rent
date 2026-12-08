@@ -162,12 +162,14 @@
   "disaster_risk": "Steady walls, steady heart.",
   "growth": "Raise the banner and ride on.",
   "home_distance": "Near the hearth, near the heart.",
-  "place_size": "Three towers, one true home."
+  "place_size": "Three towers, one true home.",
+  "balanced": "No banner flies above the rest."
  },
  "results": {
   "banner": "Your coat of arms and weights",
   "summary": "Your answers",
   "from_answers": "Set by your answers",
+  "starting": "Starting weights: all equal (change them below)",
   "custom": "Set by you (you changed them)"
  }
 }

@@ -164,6 +164,9 @@ hr {{ margin: .6rem 0; }}
   flex: 1; height: auto; min-height: 5.2rem; width: 100%; padding: 1rem 1.1rem; white-space: normal; overflow: visible; text-align: center;
   border: 2px solid #26365A; border-radius: 8px; background: {CARD}; box-shadow: inset 0 0 0 3px #EEF2F8, 0 2px 4px rgba(6,10,24,.3); }}
 .st-key-answer_cards .stButton > button:hover {{ background: #F4F7FB; border-color: {CRIMSON}; }}
+.st-key-answer_cards .stButton > button:disabled, .st-key-answer_cards .stButton > button:disabled:hover {{
+  background: #ECEEF1; border: 2px dashed #8A929F; box-shadow: none; cursor: not-allowed; }}
+.st-key-answer_cards .stButton > button:disabled p, .st-key-answer_cards .stButton > button:disabled div {{ color: #6C7480 !important; }}
 .st-key-answer_cards .stButton > button p, .st-key-answer_cards .stButton > button div {{
   font-family: 'EB Garamond', Georgia, serif; font-weight: 500; font-size: 1.3rem; line-height: 1.3; white-space: normal !important; overflow: visible !important;
   text-overflow: clip !important; word-break: normal; overflow-wrap: anywhere; }}

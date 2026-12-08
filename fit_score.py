@@ -20,16 +20,15 @@ docs/fit_score_method.md):
  6. Rank 1 = the highest fit score. Equal fit scores share the same rank (the
     smaller one). The list is sorted by fit score, then county name.
 
-Three small conventions, all stated on the methodology page:
+Conventions the code follows:
  * Values are compared after rounding to 9 decimal places, so numbers that differ
    only by floating-point noise (2.4 and 2.4000000000000004) count as tied. The
    stored values are never changed.
  * Fit scores are compared after rounding to 9 decimal places for ranks and ties.
  * With exactly one kept county every county is tied, so it scores 100.
-
-Two factors are computed from the visitor's choice instead of read from a column: distance to the home county
-(miles, closer is better) and place size (|county's place band - chosen band|, 0 to 3, closer is better). Both are
-scored by rule 3 like every other factor.
+ * Two factors are computed from the visitor's choice instead of read from a column: distance to the home county
+   (miles, closer is better) and place size (|county's place band - chosen band|, 0 to 3, closer is better). Both are
+   scored by rule 3 like every other factor.
 """
 from __future__ import annotations
 

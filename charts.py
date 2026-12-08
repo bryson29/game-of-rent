@@ -19,6 +19,7 @@ import plotly.graph_objects as go
 
 import factors as F
 import fit_score as fs
+import site_lib as SL
 
 HIST_STEP = 2.5     # fit score points per bar of the histogram
 CHART_HEIGHT = 600  # pixels
@@ -107,7 +108,8 @@ def _dodge_labels(points: list) -> list:
     placed, out = [], []
     for px, py, text, r in points:
         w, h = 7 * len(text) + 4, 15
-        choices = [("middle center", 0, 0), ("top center", 0, -(r + h / 2)), ("bottom center", 0, r + h / 2), ("middle right", r + w / 2 + 1, 0), ("middle left", -(r + w / 2 + 1), 0)]
+        choices = [("middle center", 0, 0), ("top center", 0, -(r + h / 2)), ("bottom center", 0, r + h / 2), ("middle right", r + w / 2 + 1, 0), ("middle left", -(r + w / 2 + 1), 0),
+                   ("top right", r + w / 2, -(r + h / 2)), ("bottom right", r + w / 2, r + h / 2), ("top left", -(r + w / 2), -(r + h / 2)), ("bottom left", -(r + w / 2), r + h / 2)]
         pick = None
         for pos, dx, dy in choices:
             box = (px + dx - w / 2, py + dy - h / 2, px + dx + w / 2, py + dy + h / 2)
@@ -122,9 +124,12 @@ def _dodge_labels(points: list) -> list:
     return out
 
 
-def chart_pay_rent(counties: pd.DataFrame, table: pd.DataFrame, top_rows: pd.DataFrame, home_geoid: str | None = None):
-    """Every ranked county as a dot: rent burden (% of income) across, finance salary ($) up. The shown top counties are crimson with their
-    names, the home county has its own color, all others are small and gray. Dashed lines at the median rent burden and the median finance
+NUMBERED_TOP = 10    # rank numbers are written on the markers of the first ten top counties only; the rest are plain crimson dots
+
+
+def chart_pay_rent(counties: pd.DataFrame, table: pd.DataFrame, top_rows: pd.DataFrame, home_geoid: str | None = None, show_title: bool = True):
+    """Every ranked county as a dot: rent burden (% of income) across, finance salary ($) up. The shown top counties are crimson (the first
+    ten carry their rank number), the home county has its own color, all others are small and gray. Dashed lines at the median rent burden and the median finance
     salary of the counties drawn split the plot into four areas, each tinted and labeled (more pay or less pay, less rent or more rent). It is drawn from the data even if rent burden or finance
     pay is not one of the factors in use; the page's caption says so. A county with no value for either is left off, never drawn at 0."""
     rent_col, pay_col = F.FACTORS["rent_burden"].column, F.FACTORS["finance_pay"].column
@@ -137,6 +142,7 @@ def chart_pay_rent(counties: pd.DataFrame, table: pd.DataFrame, top_rows: pd.Dat
     home_ok = bool(home_geoid and home_geoid in cidx.index and has_both[home_geoid])
     drawn_home = [home_geoid] if home_ok else []                    # drawn if it has both values, even when it is not ranked
     top_ids = [g for g in top_all if g != home_geoid]               # a home county that is also a top county is drawn once, in the home color
+    numbered = [g for g in top_rows["GEOID"].head(NUMBERED_TOP) if g in set(top_all)]
     other_ids = [g for g in drawn_ids if g not in set(top_all) and g != home_geoid]
     n_left_off = len(ranked) - len(drawn_ids)
 
@@ -170,11 +176,14 @@ def chart_pay_rent(counties: pd.DataFrame, table: pd.DataFrame, top_rows: pd.Dat
             rows.append({"GEOID": g, "county": nn, "group": group, "rank": int(ranks[g]) if g in ranks else None, "rent_burden_pct": float(xv), "finance_pay_dollars": float(yv)})
 
     add(other_ids, "other ranked", "Other ranked counties", dict(size=5, color="#8E8A80", opacity=0.55))
-    top_names = [f"{cidx.loc[g, 'NAME']}, {cidx.loc[g, 'USPS']}" for g in top_ids]
-    top_nums = [str(int(ranks[g])) for g in top_ids]                  # the rank number sits on each top county's marker; the page lists the names in rank order
-    add(top_ids, "top", f"Your top {len(top_all)} counties", dict(size=24, color=TOP_COLOR, line=dict(color=INK, width=1.5)), text=top_nums, mode="markers+text")
+    top_nums = [str(int(ranks[g])) if g in set(numbered) else "" for g in top_ids]     # the rank number sits on the marker; the page lists the names in rank order
+    sizes = [24 if g in set(numbered) else 13 for g in top_ids]
+    add([g for g in top_ids if g not in set(numbered)] + [g for g in top_ids if g in set(numbered)], "top", f"Your top {len(top_all)} counties",
+        dict(size=sorted(sizes), color=TOP_COLOR, line=dict(color=INK, width=1.5)),                     # numbered markers are drawn last, on top
+        text=[t for t in top_nums if not t] + [t for t in top_nums if t], mode="markers+text")
+    top_ids = [g for g in top_ids if g not in set(numbered)] + [g for g in top_ids if g in set(numbered)]
     add(drawn_home, "home", "Your home county", dict(size=22, color=GREEN, symbol="diamond", line=dict(color=INK, width=1.5)),
-        text=[str(int(ranks[g])) if g in set(top_all) else "" for g in drawn_home], mode="markers+text")
+        text=[str(int(ranks[g])) if g in set(numbered) else "" for g in drawn_home], mode="markers+text")
     data = pd.DataFrame(rows)
     outside, n_outside, largest_outside = [], 0, None
     if len(data):
@@ -203,7 +212,7 @@ def chart_pay_rent(counties: pd.DataFrame, table: pd.DataFrame, top_rows: pd.Dat
             fig.add_annotation(x=ax, y=ay, xref="x", yref="y", text="<b>" + label.replace(", ", ",<br>") + "</b>", showarrow=False, xanchor=xa, yanchor=ya, xshift=xs, yshift=ys, font=dict(size=15, color=color))
         fig.update_layout(xaxis=dict(range=list(x_axis)), yaxis=dict(range=list(y_axis)))
         # rank numbers: measured as on a phone (the narrowest page, about 300 x 620 pixels of plot), so they never touch at any width
-        labelled = [(g, str(int(ranks[g])), 12) for g in top_ids] + [(g, str(int(ranks[g])), 11) for g in drawn_home if g in set(top_all)]
+        labelled = [(g, str(int(ranks[g])), 12) for g in numbered if g != home_geoid] + [(g, str(int(ranks[g])), 11) for g in drawn_home if g in set(numbered)]
         pos = _dodge_labels([((float(cidx.loc[g, rent_col]) - x_axis[0]) / (x_axis[1] - x_axis[0]) * 300, (y_axis[1] - float(cidx.loc[g, pay_col])) / (y_axis[1] - y_axis[0]) * 620, t, r)
                              for g, t, r in labelled])
         where = {g: p_ for (g, _, _), p_ in zip(labelled, pos)}
@@ -214,15 +223,15 @@ def chart_pay_rent(counties: pd.DataFrame, table: pd.DataFrame, top_rows: pd.Dat
                 tr.textfont = dict(size=11, weight=700, color=[("#FFFFFF" if where.get(g, "middle center") == "middle center" else INK) for g in ids_])
     else:
         x_axis = y_axis = (None, None)
-    fig.update_layout(title="Pay against rent", xaxis_title="Rent burden (% of median household income; lower is better)",
+    fig.update_layout(title="Pay against rent" if show_title else "", meta={"title": "Pay against rent"}, xaxis_title="Rent burden (% of median household income; lower is better)",
                       yaxis_title="Finance salary (average annual pay, $; higher is better)", yaxis_tickprefix="$", yaxis_tickformat=",",
                       legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, font=dict(size=17, color=INK), itemsizing="constant", itemwidth=40))
     _style(fig, SCATTER_HEIGHT)
-    fig.update_layout(margin=dict(l=10, r=10, t=110, b=10))
+    fig.update_layout(margin=dict(l=10, r=10, t=(110 if show_title else 70), b=10))
     drawn_rows = data[data["drawn"]] if len(data) else data
     facts = _facts("Chart 2: pay against rent", drawn_rows["finance_pay_dollars"] if len(data) else pd.Series(dtype=float), len(drawn_rows),
                    f"starts at {x_axis[0]}, ends at {x_axis[1]} (rent burden, % of income)", f"starts at {y_axis[0]}, ends at {y_axis[1]} (finance salary, dollars)",
-                   {"n_ranked": len(ranked), "n_drawn_ranked": len(drawn_ids), "n_ranked_left_off": n_left_off, "top_key": [(int(ranks[g]), f"{cidx.loc[g, 'NAME']}, {cidx.loc[g, 'USPS']}") for g in sorted(top_all, key=lambda g: ranks[g])], "top_drawn": len(top_all), "home_in_top": bool(home_geoid in top_all), "home_drawn": bool(drawn_home),
+                   {"n_ranked": len(ranked), "n_drawn_ranked": len(drawn_ids), "n_ranked_left_off": n_left_off, "top_key": [(int(ranks[g]), f"{cidx.loc[g, 'NAME']}, {cidx.loc[g, 'USPS']}") for g in sorted(numbered, key=lambda g: ranks[g])], "numbered": len(numbered), "top_drawn": len(top_all), "home_in_top": bool(home_geoid in top_all), "home_drawn": bool(drawn_home),
                     "median_rent_burden": med_x, "median_finance_pay": med_y,
                     "n_outside": n_outside, "largest_outside": largest_outside,
                     "x_smallest": float(drawn_rows["rent_burden_pct"].min()) if len(data) else None, "x_largest": float(drawn_rows["rent_burden_pct"].max()) if len(data) else None,
@@ -241,38 +250,54 @@ def factor_scores_all(counties: pd.DataFrame) -> dict:
     return out
 
 
-def chart_scores(scores_all: dict, counties: pd.DataFrame, geoid_a: str, name_a: str, geoid_b: str, name_b: str):
-    cidx = counties.set_index("GEOID")
+def chart_scores(scores_all: dict, counties: pd.DataFrame, geoid_a: str, name_a: str, geoid_b: str, name_b: str,
+                 ranking=None, home_geoid: str | None = None, place_pref: int = 0, show_title: bool = True):
+    """Each county's 0-to-100 score on each factor in use. A ranked county's bars are the scores rank_counties made among the ranked
+    counties, so their weighted average is its fit score. A county that is not ranked has no such scores: its bars are scored among all
+    counties with a value for that factor and are drawn lighter and hatched. With no ranking (every weight 0) the six data factors are
+    shown that second way."""
+    used = ranking.summary["factors_used"] if ranking is not None else list(F.DATA_KEYS)
+    ranked = ranking.table.set_index("GEOID") if ranking is not None else pd.DataFrame()
+    values = {k: SL.factor_values(counties, k, home_geoid, place_pref) for k in used}
+    every = {k: (scores_all[k] if k in scores_all else fs.percentile_scores(values[k].dropna(), F.FACTORS[k].direction)) for k in used}
     fig = go.Figure()
-    rows = []
-    labels = [F.FACTORS[k].label for k in F.DATA_KEYS]
+    rows, groups = [], []
+    labels = [F.FACTORS[k].label for k in used]
     for gid, name, color in ((geoid_a, name_a, CRIMSON), (geoid_b, name_b, BLUE)):
+        is_ranked = gid in ranked.index
+        groups.append({"county": name, "ranked": bool(is_ranked)})
         xs, ys, shown = [], [], []
-        for k in F.DATA_KEYS:
-            if gid in scores_all[k].index:
-                x = float(scores_all[k][gid])
-                v = F.format_value(k, cidx.loc[gid, F.FACTORS[k].column])
-                xs.append(x); ys.append(F.FACTORS[k].label); shown.append(v)
-                rows.append({"county": name, "factor": F.FACTORS[k].label, "value_shown": v, "score_among_us_counties": x,
-                             "n_counties_with_value": int(len(scores_all[k]))})
-        fig.add_trace(go.Bar(y=ys, x=xs, name=name, orientation="h", customdata=shown, marker=dict(color=color),
+        for k in used:
+            if not is_ranked and gid not in every[k].index:
+                continue                                                      # no value: no bar, never a zero
+            x = float(ranked.loc[gid, f"{k}_score"]) if is_ranked else float(every[k][gid])
+            v = F.format_value(k, values[k][gid])
+            xs.append(x); ys.append(F.FACTORS[k].label); shown.append(v)
+            rows.append({"county": name, "factor": F.FACTORS[k].label, "value_shown": v, "score": x,
+                         "scored_among": "ranked counties" if is_ranked else "all counties with a value",
+                         "n_counties": int(len(ranked)) if is_ranked else int(len(every[k]))})
+        marker = dict(color=color) if is_ranked else dict(color=color, opacity=0.55, line=dict(color=color, width=1.5),
+                                                         pattern=dict(shape="/", fillmode="overlay", fgcolor="#FFFFFF", size=9, solidity=0.35))
+        fig.add_trace(go.Bar(y=ys, x=xs, name=name if is_ranked else f"{name} (not ranked)", orientation="h", customdata=shown, marker=marker,
                              hovertemplate=name + "<br>%{y}: %{customdata}<br>score %{x:.1f}<extra></extra>"))
     x_axis = (0, 100)
     fig.update_layout(
-        barmode="group", title="Who wins on each factor",
-        xaxis=dict(title="Score among US counties with data (100 is best)", range=list(x_axis)),
+        barmode="group", title="Who wins on each factor" if show_title else "", meta={"title": "Who wins on each factor"},
+        xaxis=dict(title="Score, 0 to 100 (100 is best)", range=list(x_axis), tickmode="linear", tick0=0, dtick=20),
         yaxis=dict(title="Factor", categoryorder="array", categoryarray=labels, autorange="reversed"),
-        legend=dict(title="County", orientation="h", yanchor="top", y=-0.12))
+        showlegend=True, legend=dict(title="County", orientation="h", yanchor="top", y=-0.12))
     _style(fig)
+    fig.update_layout(margin=dict(l=10, r=30, t=(70 if show_title else 10), b=10))
     data = pd.DataFrame(rows)
-    facts = _facts("Chart 3: who wins on each factor", data["score_among_us_counties"] if len(data) else pd.Series(dtype=float), len(data),
-                   f"starts at {x_axis[0]}, ends at {x_axis[1]} (score among US counties with data, 100 is best)", f"{len(labels)} factors",
-                   {"n_by_factor": {F.FACTORS[k].label: int(len(scores_all[k])) for k in F.DATA_KEYS}, "height_px": fig.layout.height})
+    facts = _facts("Chart 3: who wins on each factor", data["score"] if len(data) else pd.Series(dtype=float), len(data),
+                   f"starts at {x_axis[0]}, ends at {x_axis[1]} (score, 100 is best)", f"{len(labels)} factors",
+                   {"groups": groups, "n_ranked": int(len(ranked)), "factors": list(used), "n_by_factor": {F.FACTORS[k].label: int(len(every[k])) for k in used},
+                    "height_px": fig.layout.height})
     return fig, data, facts
 
 
 # --------------------------------------------------------------- chart 4
-def chart_rent(history: pd.DataFrame, picks: list):
+def chart_rent(history: pd.DataFrame, picks: list, show_title: bool = True):
     """picks: list of (geoid, display name). A county with no rows draws no line. Blank months are gaps."""
     months = sorted(history["month"].unique())
     x_all = pd.to_datetime(pd.Series(months))
@@ -296,9 +321,11 @@ def chart_rent(history: pd.DataFrame, picks: list):
         fig.update_layout(xaxis=dict(range=[x_axis[0], x_axis[1]]), yaxis=dict(range=list(y_axis)))
     else:
         y_axis, x_axis = (None, None), (None, None)
-    fig.update_layout(title="Rent over time", xaxis_title="Month", yaxis_title="Typical monthly rent ($)",
+    fig.update_layout(title="Rent over time" if show_title else "", meta={"title": "Rent over time"}, showlegend=True, xaxis_title="Month", yaxis_title="Typical monthly rent ($)",
                       legend=dict(title="County", orientation="h", yanchor="top", y=-0.12))
     _style(fig)
+    if not show_title:
+        fig.update_layout(margin=dict(l=10, r=10, t=10, b=10))
     facts = _facts("Chart 4: rent over time", data["rent_dollars"] if len(data) else pd.Series(dtype=float), len(data),
                    f"starts {x_axis[0]}, ends {x_axis[1]} (month)", f"starts at {y_axis[0]}, ends at {y_axis[1]} (dollars; a line chart, so it does not start at 0)",
                    {"drawn": drawn, "height_px": fig.layout.height})

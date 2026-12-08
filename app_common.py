@@ -8,7 +8,8 @@ Everything the visitor chose lives in st.session_state:
                  dropdowns on the results screen edit it, and every tab reads it.
   quiz_weights   the weights the answers gave (to tell "from your answers" from "custom weights")
   home_geoid     None or a 5-character county code;  place_pref  0 (none) or a band 1 to 4
-  top_n, filter_states, within_miles   "Show top" and "Show only", shared by the ranking table and the map
+  skipped        True after "Skip the questions": the weights are the equal starting weights, not answers
+  top_n, filter_states, within_miles   "Show top" and "Show only" (one set of controls), used by the map, the table and the charts
 """
 from __future__ import annotations
 
@@ -39,6 +40,7 @@ def init_state() -> None:
     ss.setdefault("screen", "welcome")
     ss.setdefault("music_on", False)
     ss.setdefault("panel_open", False)        # the weights panel starts open only after "Skip the questions"
+    ss.setdefault("skipped", False)
     ss.setdefault("seed", random.SystemRandom().randrange(1, 10**9))
     ss.setdefault("weights", dict(DEFAULT_WEIGHTS))
     ss.setdefault("quiz_weights", dict(DEFAULT_WEIGHTS))
@@ -50,12 +52,9 @@ def init_state() -> None:
     ss.setdefault("top_n", 10)
     ss.setdefault("filter_states", [])
     ss.setdefault("within_miles", NO_LIMIT_MILES)
-    for k in ("top_n_rank", "top_n_map"):
-        ss.setdefault(k, ss["top_n"])
-    for k in ("filter_states_rank", "filter_states_map"):
-        ss.setdefault(k, list(ss["filter_states"]))
-    for k in ("within_miles_rank", "within_miles_map"):
-        ss.setdefault(k, ss["within_miles"])
+    ss.setdefault("top_n_box", ss["top_n"])
+    ss.setdefault("filter_states_box", list(ss["filter_states"]))
+    ss.setdefault("within_miles_box", ss["within_miles"])
 
 
 def go(screen: str) -> None:
@@ -80,6 +79,7 @@ def skip_quiz() -> None:
     ss["controls_version"] += 1
     ss["music_on"] = True
     ss["panel_open"] = True
+    ss["skipped"] = True
     go("results")
 
 
@@ -92,6 +92,7 @@ def start_over() -> None:
     ss["home_geoid"], ss["place_pref"] = None, 0
     ss["seed"] = random.SystemRandom().randrange(1, 10**9)
     ss["controls_version"] += 1
+    ss["skipped"] = False
     go("welcome")
 
 
@@ -105,6 +106,7 @@ def finish_quiz() -> None:
     ss["place_pref"] = int(quiz["place_pref"] or 0)
     ss["controls_version"] += 1
     ss["panel_open"] = False
+    ss["skipped"] = False
     go("results")
 
 
