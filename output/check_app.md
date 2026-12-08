@@ -241,7 +241,8 @@
 - **PASS** finding 10: percentages are compared in percentage points: For job market, A is 2.4% against 3.2% in B, 0.8 percentage points lower. A comes out ahead on this factor (lower is better).
 - **PASS** finding 10: the weights table shows every share with one decimal (20.0%, 16.7%)
 - **PASS** finding 10: 'Who wins on each factor', 'Rent over time' and 'Pay against rent' each have one styled section heading and no Plotly title
+- **PASS** the cached question texts are read again when assets/questions.json changes (an update of a running app cannot leave old texts in memory)
 - **PASS** finding 11: the README says six priorities, ranks every county that has a value for each factor in use (1,320 with all six), and says Finance firms; CLAUDE.md's title says The Game of Rent
 
 ## Summary
-207 of 207 checks passed.
+208 of 208 checks passed.

@@ -1139,6 +1139,9 @@ check("finding 10: 'Who wins on each factor', 'Rent over time' and 'Pay against 
       heads_c.count("Who wins on each factor") == 1 and heads_c.count("Rent over time") == 1 and heads_r.count("Pay against rent") == 1 and
       all(not s_["layout"].get("title", {}).get("text") for s_ in specs(ac) + [by_title(rk_, "Pay against rent")]))
 
+check("the cached question texts are read again when assets/questions.json changes (an update of a running app cannot leave old texts in memory)",
+      "stat().st_mtime_ns" in (C / "app_common.py").read_text() and AC.load_questions()["results"]["starting"] == qs["results"]["starting"])
+
 # finding 11: repository text
 readme = (C / "README.md").read_text(encoding="utf-8")
 check("finding 11: the README says six priorities, ranks every county that has a value for each factor in use (1,320 with all six), and says Finance firms; CLAUDE.md's title says The Game of Rent",

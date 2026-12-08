@@ -121,8 +121,14 @@ def load_rent_history() -> pd.DataFrame:
 
 
 @st.cache_data(show_spinner=False)
-def load_questions() -> dict:
+def _read_questions(changed: int) -> dict:
     return json.loads((ASSETS_DIR / "questions.json").read_text(encoding="utf-8"))
+
+
+def load_questions() -> dict:
+    """The question texts, read again whenever the file changes: Streamlit Cloud can update the code of a running app, and an older copy
+    held in the cache would then be missing texts the new code asks for."""
+    return _read_questions((ASSETS_DIR / "questions.json").stat().st_mtime_ns)
 
 
 @st.cache_resource(show_spinner=False)
